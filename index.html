@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бағдар — кеңістік пен сөз</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE: calm clinical tool for an adult, respectful, no childish props
@@ -132,7 +131,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div><div class="note" style="margin-bottom:4px">Орындау нұсқасы</div><div class="seg" id="modeSeg"><button data-m="easy">Жеңілдетілген</button><button data-m="base">Негізгі</button><button data-m="hard">Күрделендірілген</button></div></div>
   <label class="tg"><input type="checkbox" id="snd" checked> Дыбыс пен дауыс</label>
   <label class="tg">Дауыс жылдамдығы <select id="rate" style="font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px"><option value=".7">баяу</option><option value=".85" selected>орташа</option><option value="1">қалыпты</option></select></label>
-  <label class="tg">Дауыс көзі <select id="vsrc" style="font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px"><option value="auto">Жазылған аудио, болмаса ЖИ дауысы</option><option value="rec">Тек жазылған аудио</option></select></label>
+  <label class="tg">Дауыс көзі <select id="vsrc" style="font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px"><option value="auto">Жазылған аудио, болмаса браузер дауысы</option><option value="rec">Тек жазылған аудио</option></select></label>
   <span class="note" id="voiceSt" style="flex-basis:100%"></span>
  </div>
  <div class="rules">
@@ -162,7 +161,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  <div class="prot">
   <div class="card" style="padding:8px 14px;overflow-x:auto"><table class="stack" id="protT"><thead><tr><th>Тапсырма</th><th>Нұсқа</th><th>Бірлік</th><th>Өз бетімен</th><th>Көмекпен</th><th>Қате</th><th>Көрсеткіш</th></tr></thead><tbody></tbody></table></div>
   <div class="card pcard">
-   <label class="note" for="pName">Науқас / сабақ</label><input class="pin" id="pName" value="Ғалым С., 1-сабақ">
+   <label class="note" for="pName">Науқас / сабақ</label><input class="pin" id="pName" value="Науқас, 1-сабақ">
    <div style="margin:18px 0 4px" class="note">Көмексіз орындау (барлығы)</div><div class="big" id="pAll">—</div>
    <div class="bars" id="pBars"></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn pri" id="pCopy">Хаттаманы көшіру</button><button class="btn" id="pClr">Тазалау</button></div>
@@ -184,7 +183,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:820px){.aig{grid-template-columns:1fr}}
 </style>
 <section class="band" id="ai"><div class="wrap">
- <div class="sec-h"><div><h2>ЖИ-көмекші логопедке</h2><p>Хаттаманы талдауға, жаңа материал құрастыруға және сабақ жоспарын жасауға көмектеседі. Тапсырма ішіндегі «ЖИ-көмекші» батырмасы ережені науқасқа қарапайым тілмен түсіндіреді, бірақ жауапты айтпайды. ЖИ жауабын логопед міндетті түрде тексереді.</p></div></div>
+ <div class="sec-h"><div><h2>ЖИ-көмекші логопедке</h2><p>ЖИ арқылы хаттаманы талдау және қосымша материал құрастыру үшін сыртқы қызметті қосу қажет.</p></div></div>
  <div class="aig">
   <div class="card aiq">
    <div class="qk"><button class="btn" data-q="prot">Хаттаманы талдау</button><button class="btn" data-q="new">Жаңа 4 сөйлем құрастыру</button><button class="btn" data-q="plan">20 минуттық сабақ жоспары</button></div>
@@ -276,7 +275,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 {
 /* ---------- деректер ---------- */
 const IMG={}; // кейін: IMG.cup='data:image/png;base64,...' — фотосурет векторлық суреттің орнына қойылады
-const AUDIO={"Кілт қораптың ішінде.": "a/01.mp3", "Көзілдірік қораптың сол жағында.": "a/03.mp3", "Гүл жоғарғы сөреде.": "a/04.mp3", "Шәйнек үстелдің оң жағында.": "a/05.mp3", "Телефон үстелдің астында.": "a/02.mp3", "Алма үстелдің үстінде.": "a/06.mp3", "Дәрі төменгі сөреде.": "a/07.mp3", "Кесе үстелдің сол жағында.": "a/08.mp3", "Телефон қораптың артында.": "a/09.mp3", "Көзілдірік үстелдің астында.": "a/10.mp3", "Кілтті қораптың ішіне қойыңыз.": "a/11.mp3", "Кесені үстелдің астына қойыңыз.": "a/12.mp3", "Алманы ортаңғы сөреге қойыңыз.": "a/13.mp3", "Телефонды қораптың алдына қойыңыз.": "a/14.mp3", "Кітапты үстелдің оң жағына қойыңыз.": "a/15.mp3", "Алдымен кесені үстелдің үстіне қойыңыз, сосын телефонды үстелдің астына қойыңыз.": "a/16.mp3", "Алдымен кілтті қораптың ішіне қойыңыз, сосын көзілдірікті қораптың сол жағына қойыңыз.": "a/17.mp3", "Алдымен гүлді жоғарғы сөреге қойыңыз, сосын дәріні төменгі сөреге қойыңыз.": "a/18.mp3", "Алдымен шәйнекті үстелдің оң жағына қойыңыз, сосын кітапты үстелдің үстіне қойыңыз.": "a/19.mp3", "Үстел кесенің астында.": "a/20.mp3", "Қорап кілттің ішінде.": "a/21.mp3", "Көзілдірік қораптың оң жағында.": "a/22.mp3", "Алма төменгі сөреде.": "a/23.mp3", "Үстел дәрінің сол жағында.": "a/24.mp3", "Кітап үстелдің астында.": "a/25.mp3", "Гүл ортаңғы сөреде.": "a/26.mp3", "Телефон қораптың алдында.": "a/27.mp3", "Шәйнек үстелдің сол жағында.": "a/28.mp3", "Кесе қораптың алдында.": "a/29.mp3", "Көзілдірік үстелдің үстінде.": "a/30.mp3", "Дәрі қораптың ішінде.": "a/31.mp3", "Алма үстелдің оң жағында.": "a/32.mp3", "Асан Бекеннен ұзын. Кім аласа?": "a/33.mp3", "Сәуле Мадинадан үлкен. Кім кіші?": "a/34.mp3", "Қара сөмке қызыл сөмкеден ауыр. Қайсысы жеңіл?": "a/35.mp3", "Автобус таксиден арзан. Қайсысы қымбат?": "a/36.mp3", "Ержан Асқардан ұзын, ал Асқар Нұрланнан ұзын. Кім ең аласа?": "a/37.mp3", "Кесе шәйнектен кіші, ал шәйнек қазаннан кіші. Ең кішісінен бастап қойыңыз.": "a/38.mp3", "Айнұр Гүлнардан жас, ал Гүлнар Самалдан жас. Ең жасынан бастап қойыңыз.": "a/39.mp3", "Велосипед көліктен баяу, ал жаяу адам велосипедтен баяу. Ең баяуынан бастап қойыңыз.": "a/40.mp3", "Дәптер қаламнан қымбат, ал кітап дәптерден қымбат. Ең арзанынан бастап қойыңыз.": "a/41.mp3", "Ағамның әйелінің сөмкесі Сөмке кімдікі?": "a/42.mp3", "Көршінің ұлының көлігі Көлік кімдікі?": "a/43.mp3", "Досымның әпкесінің телефоны Телефон кімдікі?": "a/44.mp3", "Қаланың орталығындағы дүкен Не туралы айтылып тұр?": "a/45.mp3", "Дәрігердің кабинетінің кілті Кілт нені ашады?": "a/46.mp3", "Дәріні тамақтан кейін ішіңіз. Алдымен не істейсіз?": "a/47.mp3", "Дүкенге барар алдында банкке соқтым. Бірінші қайда бардым?": "a/48.mp3", "Дәрігерге бармас бұрын анализ тапсырыңыз. Не бірінші болады?": "a/49.mp3", "Жаңалықтарды көргеннен кейін ұйықтадым. Соңында не істедім?": "a/50.mp3", "Шай ішкен соң газет оқыдым, ал шайдан бұрын нан алдым. Бірінші не істедім?": "a/51.mp3", "Шәйнектің оң жағындағы затты көрсетіңіз.": "a/52.mp3", "Үстелдің астындағы затты көрсетіңіз.": "a/53.mp3", "Гүлдің астындағы сөреде тұрған затты көрсетіңіз.": "a/54.mp3", "Дәрі тұрған сөренің астында не жатыр?": "a/55.mp3", "Үстелдің сол жағындағы затты көрсетіңіз.": "a/56.mp3", "Дұрыс": "a/57.mp3", "Суретке қараңыз. Сөйлемді толықтырыңыз.": "a/58.mp3", "Суретке қараңыз да, сөйлем құрастырыңыз.": "a/59.mp3"}; // логопедтің дауыс жазбалары (сайтқа енгізілген)
+const AUDIO={"Кілт қораптың ішінде.": "01.mp3", "Көзілдірік қораптың сол жағында.": "03.mp3", "Гүл жоғарғы сөреде.": "04.mp3", "Шәйнек үстелдің оң жағында.": "05.mp3", "Телефон үстелдің астында.": "02.mp3", "Алма үстелдің үстінде.": "06.mp3", "Дәрі төменгі сөреде.": "07.mp3", "Кесе үстелдің сол жағында.": "08.mp3", "Телефон қораптың артында.": "09.mp3", "Көзілдірік үстелдің астында.": "10.mp3", "Кілтті қораптың ішіне қойыңыз.": "11.mp3", "Кесені үстелдің астына қойыңыз.": "12.mp3", "Алманы ортаңғы сөреге қойыңыз.": "13.mp3", "Телефонды қораптың алдына қойыңыз.": "14.mp3", "Кітапты үстелдің оң жағына қойыңыз.": "15.mp3", "Алдымен кесені үстелдің үстіне қойыңыз, сосын телефонды үстелдің астына қойыңыз.": "16.mp3", "Алдымен кілтті қораптың ішіне қойыңыз, сосын көзілдірікті қораптың сол жағына қойыңыз.": "17.mp3", "Алдымен гүлді жоғарғы сөреге қойыңыз, сосын дәріні төменгі сөреге қойыңыз.": "18.mp3", "Алдымен шәйнекті үстелдің оң жағына қойыңыз, сосын кітапты үстелдің үстіне қойыңыз.": "19.mp3", "Үстел кесенің астында.": "20.mp3", "Қорап кілттің ішінде.": "21.mp3", "Көзілдірік қораптың оң жағында.": "22.mp3", "Алма төменгі сөреде.": "23.mp3", "Үстел дәрінің сол жағында.": "24.mp3", "Кітап үстелдің астында.": "25.mp3", "Гүл ортаңғы сөреде.": "26.mp3", "Телефон қораптың алдында.": "27.mp3", "Шәйнек үстелдің сол жағында.": "28.mp3", "Кесе қораптың алдында.": "29.mp3", "Көзілдірік үстелдің үстінде.": "30.mp3", "Дәрі қораптың ішінде.": "31.mp3", "Алма үстелдің оң жағында.": "32.mp3", "Асан Бекеннен ұзын. Кім аласа?": "33.mp3", "Сәуле Мадинадан үлкен. Кім кіші?": "34.mp3", "Қара сөмке қызыл сөмкеден ауыр. Қайсысы жеңіл?": "35.mp3", "Автобус таксиден арзан. Қайсысы қымбат?": "36.mp3", "Ержан Асқардан ұзын, ал Асқар Нұрланнан ұзын. Кім ең аласа?": "37.mp3", "Кесе шәйнектен кіші, ал шәйнек қазаннан кіші. Ең кішісінен бастап қойыңыз.": "38.mp3", "Айнұр Гүлнардан жас, ал Гүлнар Самалдан жас. Ең жасынан бастап қойыңыз.": "39.mp3", "Велосипед көліктен баяу, ал жаяу адам велосипедтен баяу. Ең баяуынан бастап қойыңыз.": "40.mp3", "Дәптер қаламнан қымбат, ал кітап дәптерден қымбат. Ең арзанынан бастап қойыңыз.": "41.mp3", "Ағамның әйелінің сөмкесі Сөмке кімдікі?": "42.mp3", "Көршінің ұлының көлігі Көлік кімдікі?": "43.mp3", "Досымның әпкесінің телефоны Телефон кімдікі?": "44.mp3", "Қаланың орталығындағы дүкен Не туралы айтылып тұр?": "45.mp3", "Дәрігердің кабинетінің кілті Кілт нені ашады?": "46.mp3", "Дәріні тамақтан кейін ішіңіз. Алдымен не істейсіз?": "47.mp3", "Дүкенге барар алдында банкке соқтым. Бірінші қайда бардым?": "48.mp3", "Дәрігерге бармас бұрын анализ тапсырыңыз. Не бірінші болады?": "49.mp3", "Жаңалықтарды көргеннен кейін ұйықтадым. Соңында не істедім?": "50.mp3", "Шай ішкен соң газет оқыдым, ал шайдан бұрын нан алдым. Бірінші не істедім?": "51.mp3", "Шәйнектің оң жағындағы затты көрсетіңіз.": "52.mp3", "Үстелдің астындағы затты көрсетіңіз.": "53.mp3", "Гүлдің астындағы сөреде тұрған затты көрсетіңіз.": "54.mp3", "Дәрі тұрған сөренің астында не жатыр?": "55.mp3", "Үстелдің сол жағындағы затты көрсетіңіз.": "56.mp3", "Дұрыс": "57.mp3", "Суретке қараңыз. Сөйлемді толықтырыңыз.": "58.mp3", "Суретке қараңыз да, сөйлем құрастырыңыз.": "59.mp3"}; // логопедтің дауыс жазбалары (сайтқа енгізілген)
 const OBJ={cup:['Кесе','кесенің','кесені',28],book:['Кітап','кітаптың','кітапты',13],phone:['Телефон','телефонның','телефонды',40],key:['Кілт','кілттің','кілтті',17],glasses:['Көзілдірік','көзілдіріктің','көзілдірікті',17],apple:['Алма','алманың','алманы',34],teapot:['Шәйнек','шәйнектің','шәйнекті',36],pills:['Дәрі','дәрінің','дәріні',38],flower:['Гүл','гүлдің','гүлді',44],pen:['Қалам','қаламның','қаламды',6]};
 const REF={table:['Үстел','үстелдің',['on','under','left','right']],box:['Қорап','қораптың',['in','front','behind','left','right']],shelf:['Сөре','сөренің',['up','mid','down','left','right']]};
 const REL={on:['үстінде','үстіне'],under:['астында','астына'],in:['ішінде','ішіне'],left:['сол жағында','сол жағына'],right:['оң жағында','оң жағына'],front:['алдында','алдына'],behind:['артында','артына'],up:['жоғарғы сөреде','жоғарғы сөреге'],mid:['ортаңғы сөреде','ортаңғы сөреге'],down:['төменгі сөреде','төменгі сөреге']};
@@ -398,9 +397,9 @@ let AC=null,VO=null;
 function tone(fs,type='sine',d=.16){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;const t=AC.currentTime+i*d;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*1.8);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d*2)})}catch(e){}}
 const good=()=>tone([660,880,1046]),bad=()=>tone([300,240],'triangle',.18);
 let TTS=null,CUR=null;const AUD={};
-function vstat(){const n=Object.keys(AUD).length;let m=n?`Жазылған аудио: ${n}. `:'';
+function vstat(){const n=new Set([...Object.keys(AUDIO),...Object.keys(AUD)]).size;let m=n?`Жазылған аудио: ${n}. `:'';
  if(S.vsrc==='rec')m+='Тек жазылған аудио ойнатылады; жазбасы жоқ сөйлем экранда мәтінмен көрсетіледі.';
- else if(TTS)m+='Жазбасы жоқ сөйлемдерді ЖИ дауысы (Claude) оқиды.';
+ 
  else if(VO)m+='Жазбасы жоқ сөйлемдерді браузердің қазақша дауысы оқиды.';
  else m+='Қазақша синтез дауысы табылмады — жазбасы жоқ сөйлем мәтінмен ғана көрсетіледі. Төмендегі «Дауыс жазбалары» бөлімінен өз дауысыңызды жүктей аласыз.';
  $('voiceSt').textContent=m}
@@ -616,38 +615,17 @@ function zip(files){const enc=new TextEncoder(),parts=[],cent=[];let off=0;
  const cs=cent.reduce((s,a)=>s+a.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
  return new Blob([...parts,...cent,new Uint8Array(e.buffer)],{type:'application/zip'})}
 const EXT=t=>/mpeg|mp3/.test(t)?'mp3':/mp4|m4a|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':/wav/.test(t)?'wav':'webm';
-let DL=null;(async()=>{if(window.claude&&claude.use){try{DL=await claude.use('downloads')}catch(e){}}})();
+
 $('audZip').onclick=async()=>{const ks=Object.keys(AUD);if(!ks.length){audMsg('Әзірге жазба жоқ.');return}
- if(!DL){audMsg('Жүктеп алу тек сайтты claude.ai ішінде ашқанда жұмыс істейді.');return}
  try{const files=[];for(const k of ks){const b=await (await fetch(AUD[k])).blob();files.push({name:String(NUMK[k]||0).padStart(2,'0')+'.'+EXT(b.type),data:new Uint8Array(await b.arrayBuffer())})}
   files.push({name:'tizim.txt',data:new TextEncoder().encode(ks.map(k=>String(NUMK[k]||0).padStart(2,'0')+' — '+k).join('\n'))});
-  await DL.save({filename:'Bagdar-dauys.zip',data:zip(files)});audMsg('ZIP файл сақталды. Оны чатқа жіберіңіз — жазбалар сайтқа тұрақты енгізіледі.')}
+  const url=URL.createObjectURL(zip(files));const link=document.createElement('a');link.href=url;link.download='Bagdar-dauys.zip';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);audMsg('ZIP файлын жүктеу басталды.')}
  catch(e){audMsg('Файл сақталмады. Қайта басып көріңіз.')}};
 
-/* ---------- ЖИ: Claude дауысы және көмекші ---------- */
-let AI=null;
-const CASE='Науқас: Ғалым Серікұлы, 58 жас, құрылыс инженері. Сол жақ самай-төбе-шүйде аймағындағы ишемиялық инсульттан кейін 4 ай. Семантикалық афазия (А.Р. Лурия), орташа дәреже. Қиындығы: кеңістіктік септеуліктер, салыстыру, ілік септік тізбегі, уақыт реті. Сақталғаны: фонематикалық есту, артикуляция, сөзді оқу, бір қадамды нұсқау, ынта. Мақсат: кеңістіктік қатынасты білдіретін құрылымдарды тұрмыстық жағдаятта түсінуді қалпына келтіру.';
-const protText=()=>T.map(t=>{const L=LOG[t.id];return L?`${t.id}. ${t.t} (${ML[L.mode]}): ${L.res.filter(x=>x==='s').length}/${L.res.length} көмексіз, көмек ${L.h}, қате ${L.e}`:`${t.id}. ${t.t}: орындалмаған`}).join('\n');
-(async()=>{if(!(window.claude&&claude.use))return;
- try{TTS=await claude.use('tts')}catch(e){TTS=null}vstat();
- try{AI=await claude.use('sample')}catch(e){AI=null}
- if(AI){$('bAI').hidden=false;$('aiSt').textContent=''}})();
-$('aiSt').textContent='ЖИ-көмекші сайтты claude.ai ішінде ашқанда жұмыс істейді.';
-$('bAI').onclick=async()=>{if(!AI||!C||C.done)return;const b=$('bAI'),box=$('plAI');b.disabled=true;C.ai=true;box.hidden=false;box.innerHTML='<b>ЖИ-көмекші</b><span id="aiTx">Ойланып жатыр…</span>';
- const pr=`Сен логопедтің ЖИ-көмекшісісің. Семантикалық афазиясы бар 58 жастағы ересек адамға тапсырманы ТЕК қазақ тілінде, «Сіз» деп құрметпен, өте қарапайым 2–3 қысқа сөйлеммен түсіндір. Сөйлемдегі қатынасты қалай табу керегін (тірек затты тап, сосын бағытқа қара; -нан/-нен жалғауы нені білдіреді т.б.) айт. ДҰРЫС ЖАУАПТЫ АЙТПА, нұсқаларды атама. Тізім, белгі, эмодзи қолданба.\nТапсырма: ${C.t.t}\nЕреже: ${C.t.r}\nСөйлем/сұрақ: ${C.say}\nКілт сөздер: ${(C.kw||[]).join(', ')}`;
- try{const r=await AI(pr,{modeTier:'quick',onText:({text})=>{const x=document.getElementById('aiTx');if(x)x.textContent=text}});const x=document.getElementById('aiTx');if(x)x.textContent=r.text;speak(r.text)}
- catch(e){const x=document.getElementById('aiTx');if(x)x.textContent=e&&e.code==='rate_limited'?'ЖИ қазір бос емес, сәлден соң қайталаңыз.':'ЖИ-көмекші қолжетімсіз.';b.disabled=false}};
-const QK={prot:'Хаттаманы талдап, қай құрылымдар қиын екенін көрсет және келесі сабаққа нақты ұсыныс бер (қандай тапсырма, қай нұсқада, қандай көмек).',
- new:'Кеңістіктік септеуліктерге (үстінде, астында, ішінде, алдында, артында, сол/оң жағында) арналған тұрмыстық заттармен 4 жаңа сөйлем құрастыр, әрқайсысына дұрыс жауап пен жиі кездесетін қатені жаз.',
- plan:'Осы тренажёр бойынша 20 минуттық сабақ жоспарын құр: кезеңдер, уақыты, тапсырма нөмірлері, нұсқа (жеңілдетілген/негізгі/күрделендірілген), бақылау көрсеткіші.'};
-async function askAI(q){if(!AI){$('aiOut').textContent='ЖИ-көмекші бұл жерде қолжетімсіз: сайтты claude.ai ішінде ашыңыз.';return}
- $('aiGo').disabled=true;$('aiOut').textContent='Ойланып жатыр…';
- const pr=`Сен логопед-афазиологтың ЖИ-көмекшісісің. Тек қазақ тілінде, қысқа және нақты жауап бер (ең көбі 180 сөз), markdown белгілерін қолданба, жай мәтін және нөмірленген қатар жарайды. Тиімділік туралы дәлелсіз қорытынды жасама; соңында «ЖИ жауабын логопед тексереді» деп жаз.\n\nКЕЙС: ${CASE}\n\nТРЕНАЖЁР «Бағдар» тапсырмалары:\n${T.map(t=>`${t.id}. ${t.t} — ${t.d}`).join('\n')}\n\nХАТТАМА:\n${protText()}\n\nСҰРАҚ: ${q}`;
- try{const r=await AI(pr,{cache:false,onText:({text})=>{$('aiOut').textContent=text}});$('aiOut').textContent=r.text}
- catch(e){$('aiOut').textContent=e&&e.code==='rate_limited'?'ЖИ қазір бос емес, сәлден соң қайталаңыз.':e&&e.code==='not_granted'?'ЖИ-көмекшіге рұқсат берілмеген.':'Жауап алу мүмкін болмады.'}
- $('aiGo').disabled=false}
-document.querySelector('.qk').onclick=e=>{const k=e.target.dataset.q;if(k)askAI(QK[k])};
-$('aiGo').onclick=()=>{const v=$('aiIn').value.trim();if(v)askAI(v)};
+/* ---------- Жеке сайттағы ЖИ мүмкіндігі ---------- */
+$('aiSt').textContent='Жеке сайтта сыртқы ЖИ қызметі қосылмаған.';
+$('aiOut').textContent='Негізгі тренажёр, хаттама және аудио жазбалар ЖИ қызметінсіз жұмыс істейді.';
+for(const el of document.querySelectorAll('#ai button,#ai textarea'))el.disabled=true;
 
 }
 </script>
