@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бағдар — кеңістік пен сөз</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: calm clinical tool for an adult, respectful, no childish props
+   IDEA: a therapist's orientation board — a room, objects, and the words that place them
+   PICTURE: a living room scene (shelf + table) where every object sits in a named relation
+   COLOUR and TYPE: light sky blue + soft lavender fields, deep indigo ink, violet accent; Montserrat titles, Inter body
+   LAYOUT: hero scene, 5 blocks of task cards, protocol, AI helper, audio */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef4ff,#11132a);--bg2:light-dark(#f2edff,#171a38);--card:light-dark(rgba(255,255,255,.82),rgba(30,33,66,.86));
+--ink:light-dark(#1c2050,#eef0ff);--mut:light-dark(#585e8e,#a9aedb);--line:light-dark(#dbe0f5,#2d3266);
+--blue:#4f8df7;--vio:#8b7cf6;--deep:light-dark(#5544d4,#a99bff);--ok:#23a473;--bad:#dc5a78;--sky:light-dark(#dbe9ff,#1d2a55);--lav:light-dark(#e8e1ff,#2a2457)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color:var(--ink);font:17px/1.55 Inter,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip;
+background:radial-gradient(1200px 600px at 85% -10%,var(--lav),transparent 60%),radial-gradient(900px 600px at -10% 20%,var(--sky),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px -18px rgba(60,60,140,.35);backdrop-filter:blur(8px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.btn{min-height:46px;padding:10px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;border:0}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px Montserrat,sans-serif;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.nav a{flex:none;padding:8px 12px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{background:var(--lav);color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f8df7"/><stop offset="1" stop-color="#8b7cf6"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg)"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/><path d="M20 7.5l4.2 12.5h-8.4z" fill="#fff"/><path d="M20 32.5l-4.2-12.5h8.4z" fill="#fff" opacity=".5"/><circle cx="20" cy="20" r="2.2" fill="#5544d4"/></svg>Бағдар</a>
+ <nav class="nav" aria-label="Бөлімдер"><a href="#trainer">Тренажёр</a><a href="#protocol">Хаттама</a><a href="#ai">AI көмекші</a><a href="#audio">Дауыс</a></nav>
+</div></header>
+
+<style>
+.hero{min-height:calc(100svh - 61px);display:grid;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--vio) 22%,transparent),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;width:100%}
+.welcome{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--deep);font:700 17px Montserrat,sans-serif;margin-bottom:18px}
+.welcome i{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--vio))}
+.hero h1{font-size:clamp(46px,6.2vw,76px);letter-spacing:-.02em;background:linear-gradient(120deg,var(--ink) 30%,var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{display:block;font-size:clamp(19px,2.2vw,25px);font-weight:700;color:var(--mut);-webkit-text-fill-color:var(--mut);margin-top:12px;letter-spacing:0;line-height:1.3}
+.motto{margin:18px 0 8px;padding:14px 18px;border-left:4px solid var(--vio);background:color-mix(in srgb,var(--vio) 9%,transparent);border-radius:0 14px 14px 0;font:600 clamp(18px,2vw,21px)/1.45 Montserrat,sans-serif;color:var(--ink)}
+.lead{color:var(--mut);max-width:58ch;margin:12px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.cta .btn:not(.pri){color:var(--ink)}.cta .btn{text-decoration:none;display:inline-flex;align-items:center;font-size:17px;min-height:52px;padding:12px 26px}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.pts div{padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.pts b{display:block;color:var(--ink);font:700 15px Montserrat,sans-serif;margin-bottom:2px}
+.heroimg{padding:14px;position:relative}.heroimg svg{display:block;width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 6px 2px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--lav);font-size:14px;font-weight:600}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--vio)}
+.down{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:var(--mut);font-size:14px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,5px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.pts{grid-template-columns:1fr}.down{display:none}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+ <div>
+  <div class="welcome"><i></i>Қош келдіңіз!</div>
+  <h1>Бағдар<span>Сөз бен кеңістікті қайта табыстыратын жаттығулар</span></h1>
+  <div class="motto">«Әр жаттығу — сөзге қайта оралудың бір қадамы. Бүгінгі кішкентай қадам — ертеңгі сенімді сөз.»</div>
+  <p class="lead">Мұнда асығудың қажеті жоқ. Әр тапсырманы өз қарқыныңызбен орындаңыз: тыңдаңыз, суретке қараңыз, таңдаңыз. Қиналған сәтте «Көмек» батырмасы әрқашан қасыңызда. Кішкентай жетістіктер жинала келе үлкен нәтижеге айналады.</p>
+  <div class="cta"><a class="btn pri" href="#trainer">Жаттығуды бастау</a><a class="btn" href="#protocol">Нәтижелерім</a></div>
+  <div class="pts"><div><b>Өз қарқыныңызбен</b>уақыт шектеусіз</div><div><b>Көмек әрқашан бар</b>үш сатылы қолдау</div><div><b>Әр қадам есепте</b>хаттамада сақталады</div></div>
+ </div>
+ <div class="card heroimg"><div id="heroScene"></div>
+  <div class="chips"><span class="chip"><i></i>Гүл жоғарғы сөреде</span><span class="chip"><i style="background:var(--blue)"></i>Кесе шәйнектің оң жағында</span><span class="chip"><i style="background:#f08a3c"></i>Көзілдірік үстелдің астында</span></div>
+ </div>
+</div><a class="down" href="#trainer" aria-label="Тренажёрға өту">Тренажёрға өту<svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a></section>
+
+<style>
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sec-h p{margin:8px 0 0;color:var(--mut);max-width:70ch}
+.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:0;overflow:hidden}
+.who{padding:26px;background:linear-gradient(160deg,var(--sky),var(--lav))}
+.who .av{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,var(--blue),var(--vio));display:grid;place-items:center;color:#fff;font:800 26px Montserrat,sans-serif;margin-bottom:14px}
+.who h3{font-size:24px}.who dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}.who dt{color:var(--mut)}.who dd{margin:0;font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.cgrid>div{padding:22px 24px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cgrid h4{margin:0 0 8px;font:700 16px Montserrat,sans-serif;color:var(--deep)}
+.cgrid ul{margin:0;padding-left:18px}.cgrid li{margin:3px 0}
+.goal{grid-column:1/-1;background:color-mix(in srgb,var(--vio) 9%,transparent)}
+@media(max-width:820px){.case,.cgrid{grid-template-columns:1fr}.cgrid>div{border-left:0}}
+</style>
+
+<style>
+.tbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:16px 18px;margin-bottom:22px}
+.seg{display:flex;background:var(--lav);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:9px 14px;border-radius:11px;font-weight:600;min-height:42px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 8px -3px rgba(60,60,140,.4);color:var(--deep)}
+.tg{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.tg input{width:20px;height:20px;accent-color:var(--vio)}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.rules div{padding:14px 16px;font-size:15px}.rules b{display:block;font:700 15px Montserrat,sans-serif;margin-bottom:4px;color:var(--deep)}
+.blk{margin-bottom:28px}
+.blk-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.blk-h h3{font-size:22px}.blk-h span{color:var(--mut);font-size:15px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.task{text-align:left;padding:18px;display:flex;flex-direction:column;gap:10px;min-height:190px;transition:transform .2s,box-shadow .2s}
+.task:hover{transform:translateY(-3px);box-shadow:0 16px 34px -18px rgba(80,70,200,.55)}
+.task .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.task .no{font:800 15px Montserrat,sans-serif;color:var(--deep);background:var(--lav);border-radius:10px;padding:4px 10px}
+.task h4{margin:0;font:700 18px Montserrat,sans-serif}
+.task p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.task .ic,.task .ic svg{width:46px;height:46px;display:block}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--vio))}
+.meta{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+</style>
+<section class="band" id="trainer"><div class="wrap">
+ <div class="sec-h"><div><h2>Тренажёр: 5 блок, 12 тапсырма</h2><p>Блоктар жеңілден күрделіге қарай реттелген: сөз → қолмен орналастыру → сөйлем → салыстыру → логикалық-грамматикалық құрылым.</p></div></div>
+ <div class="card tbar">
+  <div><div class="note" style="margin-bottom:4px">Орындау нұсқасы</div><div class="seg" id="modeSeg"><button data-m="easy">Жеңілдетілген</button><button data-m="base">Негізгі</button><button data-m="hard">Күрделендірілген</button></div></div>
+  <label class="tg"><input type="checkbox" id="snd" checked> Дыбыс пен дауыс</label>
+  <label class="tg">Дауыс жылдамдығы <select id="rate" style="font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px"><option value=".7">баяу</option><option value=".85" selected>орташа</option><option value="1">қалыпты</option></select></label>
+  <label class="tg">Дауыс көзі <select id="vsrc" style="font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px"><option value="auto">Жазылған аудио, болмаса браузер дауысы</option><option value="rec">Тек жазылған аудио</option></select></label>
+  <span class="note" id="voiceSt" style="flex-basis:100%"></span>
+ </div>
+ <div class="rules">
+  <div class="card"><b>1. Тыңдаңыз немесе оқыңыз</b>Тапсырма дауыспен беріледі. «Тыңдау» батырмасы оны қайталайды.</div>
+  <div class="card"><b>2. Суретке қараңыз</b>«Оң» мен «сол» — сізге, экранға қараған адамға қатысты.</div>
+  <div class="card"><b>3. Таңдаңыз</b>Суретті, сөзді немесе орынды басыңыз. Затты сүйреп апаруға да болады.</div>
+  <div class="card"><b>4. Қиналсаңыз — «Көмек»</b>Үш саты: кілт сөз → сызба-тірек → дұрыс жауапты көрсету.</div>
+ </div>
+ <div id="blocks"></div>
+</div></section>
+
+<style>
+.prot{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcard{padding:20px}
+.pin{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.big{font:800 48px Montserrat,sans-serif;line-height:1}
+.bars div{margin:10px 0}.bars .prog{height:9px;margin-top:4px}
+@media(max-width:900px){.prot{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+</style>
+<section class="band" id="protocol"><div class="wrap">
+ <div class="sec-h"><div><h2>Бақылау хаттамасы</h2><p>Байқалатын көрсеткіш — әр тапсырмада көмексіз дұрыс орындалған бірліктердің үлесі және қолданылған көмек саны. Дерек осы браузерде сақталады.</p></div></div>
+ <div class="prot">
+  <div class="card" style="padding:8px 14px;overflow-x:auto"><table class="stack" id="protT"><thead><tr><th>Тапсырма</th><th>Нұсқа</th><th>Бірлік</th><th>Өз бетімен</th><th>Көмекпен</th><th>Қате</th><th>Көрсеткіш</th></tr></thead><tbody></tbody></table></div>
+  <div class="card pcard">
+   <label class="note" for="pName">Науқас / сабақ</label><input class="pin" id="pName" value="Науқас, 1-сабақ">
+   <div style="margin:18px 0 4px" class="note">Көмексіз орындау (барлығы)</div><div class="big" id="pAll">—</div>
+   <div class="bars" id="pBars"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn pri" id="pCopy">Хаттаманы көшіру</button><button class="btn" id="pClr">Тазалау</button></div>
+   <div class="note" id="pMsg" style="margin-top:8px"></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.aig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.aiq{padding:20px;display:flex;flex-direction:column;gap:10px}
+.aiq textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.qk{display:flex;flex-wrap:wrap;gap:8px}.qk .btn{font-size:15px;min-height:42px;padding:8px 14px}
+.aio{padding:20px;white-space:pre-wrap;min-height:220px;font-size:16px}
+.aud{padding:10px 16px}.aud details{border-bottom:1px solid var(--line);padding:6px 0}.aud summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:Montserrat,sans-serif}
+.ar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px dashed var(--line)}
+.ar .tx{flex:1 1 260px;font-size:15.5px}.ar .st{font-size:13px;font-weight:700;color:var(--mut);min-width:90px}.ar .st.on{color:var(--ok)}
+.ar .btn{min-height:40px;padding:6px 12px;font-size:14px;display:inline-flex;align-items:center}.ar input{display:none}.ar .num{font:700 14px Montserrat,sans-serif;color:var(--deep);min-width:26px}.ar .btn.rec{color:#c2334f;border-color:#f1b5c2}.ar .btn.recon{background:#dc5a78;color:#fff;border-color:#dc5a78}
+@media(max-width:820px){.aig{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ai"><div class="wrap">
+ <div class="sec-h"><div><h2>Логопедке арналған AI көмекші</h2><p>Gemini негізіндегі AI көмекші: еркін сұрақ қойыңыз, жаңа жауап алыңыз. Интернет қажет; бірінші рет Puter аккаунтына кіру сұралуы мүмкін. Тегін лимит шектеулі болуы мүмкін.</p></div></div>
+ <div class="aig">
+  <div class="card aiq">
+   <div class="qk"><button class="btn" data-q="prot">Хаттаманы талдау</button><button class="btn" data-q="new">Жаңа 4 сөйлем құрастыру</button><button class="btn" data-q="plan">20 минуттық сабақ жоспары</button></div>
+   <label class="note" for="aiIn">Тақырып немесе сұрау</label><textarea id="aiIn" placeholder="Мысалы: «алдында» мен «артында» сөздерін ажыратуға қандай қосымша жаттығу берген жөн?"></textarea>
+   <button class="btn pri" id="aiGo">AI-ға сұрақ жіберу</button><button class="btn" id="aiReset">Жаңа әңгіме</button><div class="note" id="aiSt"></div><p class="note">Еркін сұрақтар Puter/Gemini қызметіне жіберіледі. Аты-жөн, медициналық дерек немесе басқа құпия ақпарат енгізбеңіз. Жоғарыдағы үш дайын құрал құрылғыда жергілікті жұмыс істейді.</p>
+  </div>
+  <div class="card aio" id="aiOut" aria-live="polite">Жауап осында шығады.</div>
+ </div>
+</div></section>
+
+<section class="band" id="audio"><div class="wrap">
+ <div class="sec-h"><div><h2>Дауыс жазбалары</h2><p>Әр сөйлемнің қасындағы «● Жазу» батырмасын басып, сөйлемді оқыңыз да, «■ Тоқтату» басыңыз — жазба бірден сақталады. Бірінші рет браузер микрофонға рұқсат сұрайды. Дайын файлыңыз болса, «Файл жүктеу» арқылы қоса аласыз. Жазбалар осы браузерде сақталады; барлық құрылғыда тұрақты болуы үшін «ZIP етіп жүктеп алу» басып, файлды чатқа жіберіңіз.</p></div><div style="display:flex;flex-direction:column;align-items:end;gap:8px"><b id="audCnt"></b><button class="btn" id="audZip">Барлық жазбаны ZIP етіп жүктеп алу</button></div></div>
+ <div class="note" id="audMsg" aria-live="polite" style="margin-bottom:10px;font-size:15px;color:var(--deep);font-weight:600"></div>
+ <div class="card aud" id="audList"></div>
+</div></section>
+
+
+<style>footer{padding:30px max(5vw,16px);color:var(--mut);font-size:14px;text-align:center}</style>
+<footer>«Бағдар» — РК-2 шығармашылық тапсырмасы · Семантикалық афазия · Тілдік материал қазақ тілінде</footer>
+
+<style>
+.pl{position:fixed;inset:0;z-index:50;background:rgba(20,20,60,.45);backdrop-filter:blur(6px);display:grid;place-items:center;padding:12px}
+.pl[hidden]{display:none}
+.plb{width:min(1000px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(16px,2.5vw,28px);background:light-dark(#fbfbff,#1a1d3c);border-radius:26px}
+.plt{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.plt .bk{font-size:14px;color:var(--deep);font-weight:600}.plt h3{font-size:clamp(22px,3vw,28px);margin-top:2px}
+.rule{color:var(--mut);margin:6px 0 10px;font-size:15.5px}
+.dots{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.dots i{width:28px;height:7px;border-radius:9px;background:var(--line)}
+.dots i.cur{background:var(--vio)}.dots i.s{background:var(--ok)}.dots i.h{background:#f0b43c}
+.prompt{font:700 clamp(21px,2.6vw,27px)/1.35 Montserrat,sans-serif;margin:4px 0 14px;min-height:1.4em}
+.prompt .q{display:block;font:600 18px Inter,sans-serif;color:var(--mut);margin-top:6px}
+.prompt mark{background:none;color:inherit;border-radius:6px;padding:0 3px;transition:background .3s}
+.kwon mark{background:color-mix(in srgb,var(--vio) 28%,transparent);color:var(--deep)}
+.hid{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:19px}
+.gap{display:inline-block;min-width:130px;border-bottom:3px solid var(--vio);text-align:center;color:var(--deep)}
+.stage{border-radius:20px;background:linear-gradient(180deg,var(--sky),var(--lav));padding:8px;margin-bottom:14px}
+.stage:empty{display:none}.stage svg{display:block;width:100%;height:auto;max-height:340px}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.opt{min-height:56px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:18px;transition:border-color .2s,transform .15s}
+.opt:hover{border-color:var(--vio)}
+.opt.pic{padding:6px;background:linear-gradient(180deg,var(--sky),var(--lav))}.opt.pic svg{display:block;width:100%;height:auto}
+.opt.ok,.ob.ok{border-color:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.opt.no{border-color:var(--bad);opacity:.55;animation:sh .35s}
+.cue{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--vio) 40%,transparent);border-color:var(--vio)}}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.zone circle{fill:color-mix(in srgb,#fff 55%,transparent);stroke:#7a6cf0;stroke-width:2.5;stroke-dasharray:6 5;cursor:pointer}
+.zone:hover circle,.zone.over circle{fill:#d9d2ff}.zone.cue circle{animation:zp 1s infinite}.zone.no circle{stroke:var(--bad);fill:#ffd9e1}
+@keyframes zp{50%{fill:#bfb3ff}}
+.ob.glow>*:not(.sh){filter:drop-shadow(0 0 5px #8b7cf6) drop-shadow(0 0 2px #8b7cf6)}
+.room .ob{cursor:pointer}.room .ob:hover>*:not(.sh){filter:drop-shadow(0 0 4px #4f8df7)}
+.room .ob.ok>*:not(.sh){filter:drop-shadow(0 0 6px #23a473)}.room .ob.no{opacity:.4}
+.room .ob.cue>*:not(.sh){animation:gl 1s infinite}@keyframes gl{50%{filter:drop-shadow(0 0 8px #8b7cf6)}}
+.tray{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chipo{width:92px;height:92px;border-radius:20px;background:var(--card);border:2px solid var(--vio);touch-action:none;cursor:grab;display:grid;place-items:center}
+.chipo svg{width:76px;height:76px}
+.drag{position:fixed;z-index:60;pointer-events:none;opacity:.9;transform:translate(-50%,-50%)}
+.slots{display:flex;gap:10px;flex-wrap:wrap;min-height:60px;padding:10px;border-radius:16px;border:2px dashed var(--line);margin-bottom:12px;align-items:center}
+.slots span{padding:10px 16px;border-radius:12px;background:var(--lav);font-weight:700;font-size:18px}
+.scheme{margin-top:14px;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--blue) 10%,var(--card));border:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.scheme[hidden]{display:none}.scheme .t{font-size:13px;color:var(--mut);flex-basis:100%}
+.sch{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:15px}.sch svg{width:70px;height:70px}
+.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}.chain span{padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.vb{display:flex;align-items:end;gap:18px;height:120px}.vb div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;height:100%;justify-content:end}.vb i{width:46px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--vio),var(--blue))}
+.aibox{margin-top:12px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--vio) 12%,var(--card));border:1px solid var(--line);white-space:pre-wrap;font-size:17px}.aibox[hidden]{display:none}
+.fb{min-height:30px;margin:12px 0 4px;font-weight:700;font-size:18px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.ctl .sp{margin-left:auto}
+.hlv{display:flex;gap:4px}.hlv i{width:10px;height:10px;border-radius:50%;background:var(--line)}.hlv i.on{background:#f0b43c}
+.sum{text-align:center;padding:20px}.sum .big{font-size:64px;margin:10px 0}
+@media(max-width:600px){.ans{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl .sp{margin-left:0}}
+</style>
+<div class="pl" id="pl" hidden><div class="plb" role="dialog" aria-modal="true" aria-labelledby="plT">
+ <div class="plt"><div><div class="bk" id="plB"></div><h3 id="plT"></h3></div><button class="btn" id="plX">Жабу</button></div>
+ <p class="rule" id="plR"></p>
+ <div class="dots" id="plD"></div>
+ <div id="plM">
+  <div class="prompt" id="plP"></div>
+  <div class="stage" id="plS"></div>
+  <div id="plA"></div>
+  <div class="scheme" id="plSc" hidden></div>
+  <div class="aibox" id="plAI" hidden></div>
+  <div class="fb" id="plF" aria-live="polite"></div>
+ </div>
+ <div class="ctl" id="plC"><button class="btn" id="bSay">▶ Тыңдау</button><button class="btn" id="bHelp">Көмек</button><button class="btn" id="bAI">Бағыт-бағдар</button><span class="hlv" id="hlv"><i></i><i></i><i></i></span><button class="btn pri sp" id="bNext" disabled>Келесі</button></div>
+</div></div>
+
+<script src="https://js.puter.com/v2/"></script>
+<script>
+{
+/* ---------- деректер ---------- */
+const IMG={}; // кейін: IMG.cup='data:image/png;base64,...' — фотосурет векторлық суреттің орнына қойылады
+const AUDIO={"Кілт қораптың ішінде.": "01.mp3", "Көзілдірік қораптың сол жағында.": "03.mp3", "Гүл жоғарғы сөреде.": "04.mp3", "Шәйнек үстелдің оң жағында.": "05.mp3", "Телефон үстелдің астында.": "02.mp3", "Алма үстелдің үстінде.": "06.mp3", "Дәрі төменгі сөреде.": "07.mp3", "Кесе үстелдің сол жағында.": "08.mp3", "Телефон қораптың артында.": "09.mp3", "Көзілдірік үстелдің астында.": "10.mp3", "Кілтті қораптың ішіне қойыңыз.": "11.mp3", "Кесені үстелдің астына қойыңыз.": "12.mp3", "Алманы ортаңғы сөреге қойыңыз.": "13.mp3", "Телефонды қораптың алдына қойыңыз.": "14.mp3", "Кітапты үстелдің оң жағына қойыңыз.": "15.mp3", "Алдымен кесені үстелдің үстіне қойыңыз, сосын телефонды үстелдің астына қойыңыз.": "16.mp3", "Алдымен кілтті қораптың ішіне қойыңыз, сосын көзілдірікті қораптың сол жағына қойыңыз.": "17.mp3", "Алдымен гүлді жоғарғы сөреге қойыңыз, сосын дәріні төменгі сөреге қойыңыз.": "18.mp3", "Алдымен шәйнекті үстелдің оң жағына қойыңыз, сосын кітапты үстелдің үстіне қойыңыз.": "19.mp3", "Үстел кесенің астында.": "20.mp3", "Қорап кілттің ішінде.": "21.mp3", "Көзілдірік қораптың оң жағында.": "22.mp3", "Алма төменгі сөреде.": "23.mp3", "Үстел дәрінің сол жағында.": "24.mp3", "Кітап үстелдің астында.": "25.mp3", "Гүл ортаңғы сөреде.": "26.mp3", "Телефон қораптың алдында.": "27.mp3", "Шәйнек үстелдің сол жағында.": "28.mp3", "Кесе қораптың алдында.": "29.mp3", "Көзілдірік үстелдің үстінде.": "30.mp3", "Дәрі қораптың ішінде.": "31.mp3", "Алма үстелдің оң жағында.": "32.mp3", "Асан Бекеннен ұзын. Кім аласа?": "33.mp3", "Сәуле Мадинадан үлкен. Кім кіші?": "34.mp3", "Қара сөмке қызыл сөмкеден ауыр. Қайсысы жеңіл?": "35.mp3", "Автобус таксиден арзан. Қайсысы қымбат?": "36.mp3", "Ержан Асқардан ұзын, ал Асқар Нұрланнан ұзын. Кім ең аласа?": "37.mp3", "Кесе шәйнектен кіші, ал шәйнек қазаннан кіші. Ең кішісінен бастап қойыңыз.": "38.mp3", "Айнұр Гүлнардан жас, ал Гүлнар Самалдан жас. Ең жасынан бастап қойыңыз.": "39.mp3", "Велосипед көліктен баяу, ал жаяу адам велосипедтен баяу. Ең баяуынан бастап қойыңыз.": "40.mp3", "Дәптер қаламнан қымбат, ал кітап дәптерден қымбат. Ең арзанынан бастап қойыңыз.": "41.mp3", "Ағамның әйелінің сөмкесі Сөмке кімдікі?": "42.mp3", "Көршінің ұлының көлігі Көлік кімдікі?": "43.mp3", "Досымның әпкесінің телефоны Телефон кімдікі?": "44.mp3", "Қаланың орталығындағы дүкен Не туралы айтылып тұр?": "45.mp3", "Дәрігердің кабинетінің кілті Кілт нені ашады?": "46.mp3", "Дәріні тамақтан кейін ішіңіз. Алдымен не істейсіз?": "47.mp3", "Дүкенге барар алдында банкке соқтым. Бірінші қайда бардым?": "48.mp3", "Дәрігерге бармас бұрын анализ тапсырыңыз. Не бірінші болады?": "49.mp3", "Жаңалықтарды көргеннен кейін ұйықтадым. Соңында не істедім?": "50.mp3", "Шай ішкен соң газет оқыдым, ал шайдан бұрын нан алдым. Бірінші не істедім?": "51.mp3", "Шәйнектің оң жағындағы затты көрсетіңіз.": "52.mp3", "Үстелдің астындағы затты көрсетіңіз.": "53.mp3", "Гүлдің астындағы сөреде тұрған затты көрсетіңіз.": "54.mp3", "Дәрі тұрған сөренің астында не жатыр?": "55.mp3", "Үстелдің сол жағындағы затты көрсетіңіз.": "56.mp3", "Дұрыс": "57.mp3", "Суретке қараңыз. Сөйлемді толықтырыңыз.": "58.mp3", "Суретке қараңыз да, сөйлем құрастырыңыз.": "59.mp3"}; // логопедтің дауыс жазбалары (сайтқа енгізілген)
+const OBJ={cup:['Кесе','кесенің','кесені',28],book:['Кітап','кітаптың','кітапты',13],phone:['Телефон','телефонның','телефонды',40],key:['Кілт','кілттің','кілтті',17],glasses:['Көзілдірік','көзілдіріктің','көзілдірікті',17],apple:['Алма','алманың','алманы',34],teapot:['Шәйнек','шәйнектің','шәйнекті',36],pills:['Дәрі','дәрінің','дәріні',38],flower:['Гүл','гүлдің','гүлді',44],pen:['Қалам','қаламның','қаламды',6]};
+const REF={table:['Үстел','үстелдің',['on','under','left','right']],box:['Қорап','қораптың',['in','front','behind','left','right']],shelf:['Сөре','сөренің',['up','mid','down','left','right']]};
+const REL={on:['үстінде','үстіне'],under:['астында','астына'],in:['ішінде','ішіне'],left:['сол жағында','сол жағына'],right:['оң жағында','оң жағына'],front:['алдында','алдына'],behind:['артында','артына'],up:['жоғарғы сөреде','жоғарғы сөреге'],mid:['ортаңғы сөреде','ортаңғы сөреге'],down:['төменгі сөреде','төменгі сөреге']};
+const OPP={on:'under',under:'on',in:'front',left:'right',right:'left',front:'behind',behind:'front',up:'down',down:'up',mid:'up'};
+const SH=r=>r==='up'||r==='mid'||r==='down';
+const ANC={table:{on:[150,112],onL:[110,112],onR:[190,112],under:[150,186],left:[36,186],right:[264,186]},
+ box:{in:[150,0],front:[150,206],behind:[150,118],left:[50,186],right:[250,186]},
+ shelf:{top:[150,28],up:[150,80],mid:[150,132],down:[150,184],left:[44,186],right:[256,186]}};
+const ZN={table:{on:[150,90],under:[150,164],left:[36,164],right:[264,164]},box:{in:[160,121],front:[150,182],behind:[150,78],left:[50,164],right:[250,164]},shelf:{up:[150,56],mid:[150,108],down:[150,160],left:[44,164],right:[256,164]}};
+const sent=(o,ref,r)=>SH(r)?`${OBJ[o][0]} ${REL[r][0]}.`:`${OBJ[o][0]} ${REF[ref][1]} ${REL[r][0]}.`;
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const instr=(o,ref,r)=>SH(r)?`${cap(OBJ[o][2])} ${REL[r][1]}`:`${cap(OBJ[o][2])} ${REF[ref][1]} ${REL[r][1]}`;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- суреттер ---------- */
+const DR={
+cup:'<path d="M-17 -27H17Q15 -5 0 -2Q-15 -5 -17 -27Z" fill="#7c6cf0"/><path d="M-17 -27H17" stroke="#5a49d6" stroke-width="3"/><path d="M-12 -18Q0 -13 12 -18" stroke="#fff" stroke-opacity=".75" stroke-width="2" fill="none"/><ellipse cy="-1.5" rx="20" ry="3" fill="#5a49d6"/>',
+book:'<rect x="-24" y="-13" width="48" height="13" rx="2" fill="#3b82f6"/><rect x="-18" y="-10" width="39" height="5" fill="#eaf2ff"/><rect x="-24" y="-13" width="6" height="13" fill="#2563c9"/>',
+phone:'<rect x="-11" y="-40" width="22" height="40" rx="4" fill="#26285a"/><rect x="-8" y="-36" width="16" height="29" rx="2" fill="#8ec5ff"/><circle cy="-3.5" r="1.6" fill="#8ec5ff"/>',
+key:'<circle cx="-12" cy="-9" r="7" fill="none" stroke="#d99a1e" stroke-width="4"/><path d="M-5 -9H20M14 -9V-3M19 -9V-4" stroke="#d99a1e" stroke-width="4" stroke-linecap="round"/>',
+glasses:'<circle cx="-11" cy="-9" r="8" fill="#cfe6ff" fill-opacity=".7" stroke="#2b2d5c" stroke-width="3"/><circle cx="11" cy="-9" r="8" fill="#cfe6ff" fill-opacity=".7" stroke="#2b2d5c" stroke-width="3"/><path d="M-3 -10Q0 -13 3 -10M-19 -11L-24 -15M19 -11L24 -15" stroke="#2b2d5c" stroke-width="3" fill="none" stroke-linecap="round"/>',
+apple:'<circle cy="-15" r="15" fill="#ef5b6b"/><path d="M0 -29q1 -5 5 -7" stroke="#6b4a2b" stroke-width="2.5" fill="none"/><path d="M3 -31q8 -6 12 0q-6 4 -12 0z" fill="#4caf7a"/><circle cx="-6" cy="-20" r="4" fill="#fff" opacity=".45"/>',
+teapot:'<path d="M-18 -5Q-22 -27 0 -29Q22 -27 18 -5Z" fill="#4fb0c6"/><rect x="-20" y="-6" width="40" height="6" rx="2" fill="#3a8ea2"/><path d="M16 -17Q29 -21 29 -31" stroke="#4fb0c6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-17 -23Q-31 -20 -24 -9" stroke="#3a8ea2" stroke-width="4" fill="none"/><ellipse cy="-29" rx="9" ry="3" fill="#3a8ea2"/><circle cy="-34" r="3" fill="#3a8ea2"/>',
+pills:'<rect x="-10" y="-31" width="20" height="31" rx="4" fill="#fff" stroke="#c9cbe6"/><rect x="-11" y="-38" width="22" height="8" rx="2" fill="#f08a3c"/><rect x="-10" y="-22" width="20" height="10" fill="#ffd9bd"/><path d="M-3 -17H3M0 -20V-14" stroke="#e0602a" stroke-width="2"/>',
+flower:'<path d="M-12 -18H12L9 0H-9Z" fill="#c9744a"/><path d="M0 -18V-34" stroke="#3f9a62" stroke-width="3"/><path d="M0 -25q-10 -2 -12 -10q10 0 12 10zM0 -23q10 -2 12 -10q-10 0 -12 10z" fill="#4caf7a"/><circle cy="-38" r="6.5" fill="#b48cf5"/><circle cy="-38" r="2.6" fill="#ffd75e"/>',
+pen:'<rect x="-22" y="-6" width="40" height="6" rx="3" fill="#6d5ce8"/><path d="M18 -6L26 -3L18 0Z" fill="#2b2d5c"/>'};
+const draw=o=>IMG[o]?`<image href="${IMG[o]}" x="-26" y="-52" width="52" height="52" preserveAspectRatio="xMidYMax meet"/>`:DR[o];
+const ob=(o,x,y,cls='')=>`<g class="ob ${cls}" data-o="${o}" transform="translate(${x} ${y})"><ellipse class="sh" cy="1" rx="18" ry="3" fill="#2b2d5c" opacity=".12"/>${draw(o)}</g>`;
+const RD={
+table:'<rect x="60" y="112" width="180" height="11" rx="3" fill="#b98a5e"/><rect x="60" y="112" width="180" height="3" rx="1.5" fill="#d8ad80"/><rect x="72" y="123" width="9" height="63" fill="#9c7049"/><rect x="219" y="123" width="9" height="63" fill="#9c7049"/>',
+boxBack:'<polygon points="100,128 200,128 216,112 116,112" fill="#8c6a4a"/><polygon points="104,127 198,127 211,115 117,115" fill="#5e432c"/>',
+boxFront:'<rect x="100" y="128" width="100" height="58" fill="#d4a373"/><polygon points="200,128 216,112 216,170 200,186" fill="#b98757"/><rect x="100" y="128" width="100" height="4" fill="#e6bd8f"/><path d="M135 150h30" stroke="#a87a4c" stroke-width="3" stroke-linecap="round"/>',
+shelf:'<rect x="92" y="28" width="6" height="160" fill="#8d7bd0"/><rect x="202" y="28" width="6" height="160" fill="#8d7bd0"/><rect x="88" y="24" width="124" height="6" rx="2" fill="#a597e0"/><rect x="98" y="80" width="104" height="6" fill="#a597e0"/><rect x="98" y="132" width="104" height="6" fill="#a597e0"/><rect x="88" y="184" width="124" height="6" rx="2" fill="#a597e0"/><rect x="98" y="30" width="104" height="154" fill="#c9bff2" opacity=".35"/>'};
+function inner(ref,items=[],hl=''){
+ let back='',mid='',front='';
+ for(const [o,r] of items){
+  let [x,y]=ANC[ref][r];
+  if(ref==='box'&&r==='in')y=Math.round(126+OBJ[o][3]*.45);
+  const g=ob(o,x,y,hl===o?'glow':'');
+  if(ref==='box'&&r==='behind')back+=g;else if(ref==='box'&&r==='in')mid+=g;else front+=g;
+ }
+ const floor='<rect x="0" y="186" width="300" height="34" fill="#9fb4ea" opacity=".28"/>';
+ return ref==='box'?floor+back+RD.boxBack+mid+RD.boxFront+front:floor+RD[ref]+front;
+}
+const svg=(c,w=300)=>`<svg viewBox="0 0 ${w} 220" role="img" aria-label="сурет">${c}</svg>`;
+const scene=(ref,items,hl)=>svg(inner(ref,items,hl));
+const zones=(ref,rels)=>rels.map(r=>{const [x,y]=ZN[ref][r];return `<g class="zone" data-r="${r}"><circle cx="${x}" cy="${y}" r="19"/></g>`}).join('');
+const ROOM={shelf:[['apple','top'],['flower','up'],['pills','mid'],['book','down']],table:[['teapot','onL'],['cup','onR'],['glasses','under'],['key','left'],['phone','right']]};
+const room=hl=>svg(inner('shelf',ROOM.shelf,hl)+`<g transform="translate(300 0)">${inner('table',ROOM.table,hl)}</g>`,600);
+
+/* кеңістік белгісі (сызба-тірек) */
+function schema(r){
+ const P={on:[35,12],under:[35,60],in:[35,38],left:[9,38],right:[61,38],front:[35,50],behind:[35,20],up:[35,16],mid:[35,36],down:[35,56]};
+ const [x,y]=P[r];let base;
+ if(SH(r))base='<path d="M14 24H56M14 44H56M14 64H56" stroke="#8d7bd0" stroke-width="4" stroke-linecap="round"/>';
+ else base=`<rect x="20" y="24" width="30" height="28" rx="5" fill="${r==='in'?'none':'#c7d8ff'}" stroke="#4f8df7" stroke-width="3"/>`;
+ const dot=`<circle cx="${x}" cy="${y}" r="${r==='front'?9:7}" fill="#8b7cf6" ${r==='behind'?'opacity=".45"':''}/>`;
+ return `<span class="sch"><svg viewBox="0 0 70 70">${r==='behind'?dot+base:base+dot}</svg>${REL[r][0]}</span>`;
+}
+
+/* ---------- 12 тапсырма ---------- */
+const T=[
+{id:1,b:0,k:'pick',t:'Суретті тап',d:'Сөйлемді оқып, оған сәйкес суретті таңдау.',r:'Сөйлемді оқыңыз немесе тыңдаңыз. Сөйлемге сай келетін суретті басыңыз.',ic:'on',
+ it:[['key','box','in'],['phone','table','under'],['glasses','box','left'],['flower','shelf','up'],['teapot','table','right']]},
+{id:2,b:0,k:'listen',t:'Тыңда да көрсет',d:'Сөйлемді тек құлақпен қабылдап, суретті табу.',r:'Сөйлем дауыспен айтылады, мәтін жасырын. Тыңдап, сәйкес суретті басыңыз.',ic:'under',
+ it:[['apple','table','on'],['pills','shelf','down'],['cup','table','left'],['phone','box','behind'],['glasses','table','under']]},
+{id:3,b:1,k:'place',t:'Затты орнына қой',d:'Бір қадамды нұсқау бойынша затты орналастыру.',r:'Нұсқауды тыңдаңыз. Затты сүйреп апарыңыз немесе керек орынды (нүктелі шеңберді) басыңыз.',ic:'in',
+ it:[['key','box','in'],['cup','table','under'],['apple','shelf','mid'],['phone','box','front'],['book','table','right']]},
+{id:4,b:1,k:'place2',t:'Екі қадамды нұсқау',d:'Екі затты берілген ретпен орналастыру.',r:'Нұсқау екі бөліктен тұрады. Алдымен бірінші затты, сосын екіншісін орнына қойыңыз.',ic:'front',
+ it:[['table',[['cup','on'],['phone','under']]],['box',[['key','in'],['glasses','left']]],['shelf',[['flower','up'],['pills','down']]],['table',[['teapot','right'],['book','on']]]]},
+{id:5,b:2,k:'yesno',t:'Сәйкес пе?',d:'Сурет пен сөйлемді салыстырып, «иә» не «жоқ» деу. Кері құрылымдар бар.',r:'Суретке қараңыз, сөйлемді оқыңыз. Сөйлем суретке сәйкес болса — «Иә», болмаса — «Жоқ».',ic:'left',
+ it:[['table',[['cup','on']],'Үстел кесенің астында.',1,'астында'],['box',[['key','in']],'Қорап кілттің ішінде.',0,'ішінде'],['box',[['glasses','left']],'Көзілдірік қораптың оң жағында.',0,'оң жағында'],['table',[['phone','under']],'Телефон үстелдің астында.',1,'астында'],['shelf',[['apple','up']],'Алма төменгі сөреде.',0,'төменгі'],['table',[['pills','right']],'Үстел дәрінің сол жағында.',1,'сол жағында']]},
+{id:6,b:2,k:'gap',t:'Сөйлемді толықтыр',d:'Суретке қарап, орынды білдіретін сөзді таңдау.',r:'Суретке қараңыз. Бос орынға керек сөзді таңдаңыз.',ic:'right',
+ it:[['key','box','in'],['book','table','under'],['flower','shelf','mid'],['phone','box','front'],['teapot','table','left']]},
+{id:7,b:2,k:'build',t:'Сөйлем құрастыр',d:'Сөз карточкаларынан суретті сипаттайтын сөйлем жинау.',r:'Суретке қараңыз. Сөздерді дұрыс ретпен басып, сөйлем құрастырыңыз.',ic:'behind',
+ it:[['cup','box','front'],['glasses','table','on'],['pills','box','in'],['apple','table','right']]},
+{id:8,b:3,k:'choice',t:'Кім? Қайсысы?',d:'Салыстыру құрылымын түсіну: «-нан ұзын» → кім аласа?',r:'Сөйлемді оқыңыз. Сұраққа жауап беретін сөзді таңдаңыз.',ic:'bars',
+ it:[{t:'Асан Бекеннен ұзын.',q:'Кім аласа?',o:['Асан','Бекен'],a:'Бекен',kw:['Бекеннен','ұзын'],bars:[['Асан',3],['Бекен',2]]},
+  {t:'Сәуле Мадинадан үлкен.',q:'Кім кіші?',o:['Сәуле','Мадина'],a:'Мадина',kw:['Мадинадан','үлкен'],bars:[['Сәуле',3],['Мадина',2]]},
+  {t:'Қара сөмке қызыл сөмкеден ауыр.',q:'Қайсысы жеңіл?',o:['Қара сөмке','Қызыл сөмке'],a:'Қызыл сөмке',kw:['сөмкеден','ауыр'],bars:[['Қара',3],['Қызыл',1.6]]},
+  {t:'Автобус таксиден арзан.',q:'Қайсысы қымбат?',o:['Автобус','Такси'],a:'Такси',kw:['таксиден','арзан'],bars:[['Автобус',1.2],['Такси',3]]},
+  {t:'Ержан Асқардан ұзын, ал Асқар Нұрланнан ұзын.',q:'Кім ең аласа?',o:['Ержан','Асқар','Нұрлан'],a:'Нұрлан',kw:['Асқардан','Нұрланнан'],bars:[['Ержан',3],['Асқар',2.2],['Нұрлан',1.4]]}]},
+{id:9,b:3,k:'order',t:'Ретімен орналастыр',d:'Екі салыстыруды біріктіріп, үш затты қатарға қою.',r:'Сөйлемді оқыңыз. Карточкаларды сұралған ретпен басыңыз.',ic:'bars',
+ it:[{t:'Кесе шәйнектен кіші, ал шәйнек қазаннан кіші.',q:'Ең кішісінен бастап қойыңыз.',s:['Кесе','Шәйнек','Қазан'],p:['Кесе < Шәйнек','Шәйнек < Қазан'],kw:['шәйнектен','қазаннан']},
+  {t:'Айнұр Гүлнардан жас, ал Гүлнар Самалдан жас.',q:'Ең жасынан бастап қойыңыз.',s:['Айнұр','Гүлнар','Самал'],p:['Айнұр < Гүлнар','Гүлнар < Самал'],kw:['Гүлнардан','Самалдан']},
+  {t:'Велосипед көліктен баяу, ал жаяу адам велосипедтен баяу.',q:'Ең баяуынан бастап қойыңыз.',s:['Жаяу адам','Велосипед','Көлік'],p:['Жаяу адам < Велосипед','Велосипед < Көлік'],kw:['көліктен','велосипедтен']},
+  {t:'Дәптер қаламнан қымбат, ал кітап дәптерден қымбат.',q:'Ең арзанынан бастап қойыңыз.',s:['Қалам','Дәптер','Кітап'],p:['Қалам < Дәптер','Дәптер < Кітап'],kw:['қаламнан','дәптерден']}]},
+{id:10,b:4,k:'choice',t:'Кімдікі? Не туралы?',d:'Ілік септік тізбегін түсіну: «ағамның әйелінің сөмкесі».',r:'Сөз тіркесін оқыңыз. Сұраққа дұрыс жауапты таңдаңыз.',ic:'chain',
+ it:[{t:'Ағамның әйелінің сөмкесі',q:'Сөмке кімдікі?',o:['Ағамдікі','Ағамның әйелінікі'],a:'Ағамның әйелінікі',kw:['әйелінің'],ch:['ағам','әйелі','сөмкесі']},
+  {t:'Көршінің ұлының көлігі',q:'Көлік кімдікі?',o:['Көршінікі','Көршінің ұлынікі'],a:'Көршінің ұлынікі',kw:['ұлының'],ch:['көрші','ұлы','көлігі']},
+  {t:'Досымның әпкесінің телефоны',q:'Телефон кімдікі?',o:['Досымның әпкесінікі','Досымдікі','Менікі'],a:'Досымның әпкесінікі',kw:['әпкесінің'],ch:['досым','әпкесі','телефоны']},
+  {t:'Қаланың орталығындағы дүкен',q:'Не туралы айтылып тұр?',o:['Дүкен туралы','Қала туралы','Орталық туралы'],a:'Дүкен туралы',kw:['дүкен'],ch:['қала','орталығы','дүкен']},
+  {t:'Дәрігердің кабинетінің кілті',q:'Кілт нені ашады?',o:['Кабинетті','Дәрігердің үйін','Көлікті'],a:'Кабинетті',kw:['кабинетінің'],ch:['дәрігер','кабинеті','кілті']}]},
+{id:11,b:4,k:'choice',t:'Бұрын — кейін',d:'Уақыт ретін білдіретін құрылымдар: «-нан кейін», «-мас бұрын».',r:'Сөйлемді оқыңыз. Оқиғалардың ретін анықтап, жауапты таңдаңыз.',ic:'time',
+ it:[{t:'Дәріні тамақтан кейін ішіңіз.',q:'Алдымен не істейсіз?',o:['Тамақ ішемін','Дәрі ішемін'],a:'Тамақ ішемін',kw:['тамақтан кейін'],tl:['Тамақ','Дәрі']},
+  {t:'Дүкенге барар алдында банкке соқтым.',q:'Бірінші қайда бардым?',o:['Банкке','Дүкенге'],a:'Банкке',kw:['барар алдында'],tl:['Банк','Дүкен']},
+  {t:'Дәрігерге бармас бұрын анализ тапсырыңыз.',q:'Не бірінші болады?',o:['Анализ тапсыру','Дәрігерге бару'],a:'Анализ тапсыру',kw:['бармас бұрын'],tl:['Анализ','Дәрігер']},
+  {t:'Жаңалықтарды көргеннен кейін ұйықтадым.',q:'Соңында не істедім?',o:['Ұйықтадым','Жаңалық көрдім'],a:'Ұйықтадым',kw:['көргеннен кейін'],tl:['Жаңалықтар','Ұйқы']},
+  {t:'Шай ішкен соң газет оқыдым, ал шайдан бұрын нан алдым.',q:'Бірінші не істедім?',o:['Нан алдым','Шай іштім','Газет оқыдым'],a:'Нан алдым',kw:['ішкен соң','шайдан бұрын'],tl:['Нан','Шай','Газет']}]},
+{id:12,b:4,k:'room',t:'Бөлмедегі бағдар',d:'Күрделі нұсқау бойынша бөлмеден затты табу.',r:'Сұрақты тыңдаңыз. Бөлмеден керек затты тауып, басыңыз.',ic:'mid',
+ it:[{q:'Шәйнектің оң жағындағы затты көрсетіңіз.',a:'cup',ref:'teapot',r:'right',kw:['оң жағындағы']},
+  {q:'Үстелдің астындағы затты көрсетіңіз.',a:'glasses',ref:'',r:'under',kw:['астындағы']},
+  {q:'Гүлдің астындағы сөреде тұрған затты көрсетіңіз.',a:'pills',ref:'flower',r:'under',kw:['астындағы']},
+  {q:'Дәрі тұрған сөренің астында не жатыр?',a:'book',ref:'pills',r:'under',kw:['астында']},
+  {q:'Үстелдің сол жағындағы затты көрсетіңіз.',a:'key',ref:'',r:'left',kw:['сол жағындағы']}]}];
+const BL=[['Сөз бен кеңістік','септеулікті түсіну'],['Қолмен орналастыру','нұсқауды орындау'],['Сөйлем мен сурет','сөйлемді талдау'],['Салыстыру','-нан/-нен құрылымы'],['Логикалық-грамматикалық құрылымдар','ілік тізбегі, уақыт, күрделі нұсқау']];
+const UNITS=T.reduce((s,t)=>s+t.it.length,0);
+
+/* ---------- күй ---------- */
+const S={mode:'base',sound:true,rate:.85};
+let LOG={};
+try{LOG=JSON.parse(localStorage.getItem('bagdar-log')||'{}');const st=JSON.parse(localStorage.getItem('bagdar-set')||'{}');Object.assign(S,st)}catch(e){}
+const save=()=>{try{localStorage.setItem('bagdar-log',JSON.stringify(LOG));localStorage.setItem('bagdar-set',JSON.stringify({mode:S.mode,sound:S.sound,rate:S.rate,vsrc:S.vsrc}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- дыбыс ---------- */
+let AC=null,VO=null;
+function tone(fs,type='sine',d=.16){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;const t=AC.currentTime+i*d;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*1.8);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d*2)})}catch(e){}}
+const good=()=>tone([660,880,1046]),bad=()=>tone([300,240],'triangle',.18);
+let TTS=null,CUR=null;const AUD={};
+function vstat(){const n=new Set([...Object.keys(AUDIO),...Object.keys(AUD)]).size;let m=n?`Жазылған аудио: ${n}. `:'';
+ if(S.vsrc==='rec')m+='Тек жазылған аудио ойнатылады; жазбасы жоқ сөйлем экранда мәтінмен көрсетіледі.';
+ 
+ else if(VO)m+='Жазбасы жоқ сөйлемдерді браузердің қазақша дауысы оқиды.';
+ else m+='Қазақша синтез дауысы табылмады — жазбасы жоқ сөйлем мәтінмен ғана көрсетіледі. Төмендегі «Дауыс жазбалары» бөлімінен өз дауысыңызды жүктей аласыз.';
+ $('voiceSt').textContent=m}
+function pickVoice(){try{VO=speechSynthesis.getVoices().find(x=>/^kk/i.test(x.lang))||null}catch(e){VO=null}vstat()}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else vstat();
+function hush(){try{CUR&&CUR.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{TTS&&TTS.stop()}catch(e){}}
+async function speak(t){if(!S.sound)return;t=t.replace(/<[^>]+>/g,'').replace(/_+/g,' ').trim();hush();
+ const src=AUD[t]||AUDIO[t];if(src){try{CUR=new Audio(src);await CUR.play()}catch(e){}return}
+ if(S.vsrc==='rec')return;
+ if(TTS){const o={rate:Math.max(.7,S.rate)};try{await TTS.speak(t,{...o,language:'kk'});return}catch(e){if(e&&e.code==='not_granted')TTS=null;else if(e&&!['busy','rate_limited','viewer_stopped'].includes(e.code)){try{await TTS.speak(t,o);return}catch(e2){}}}}
+ if(VO){try{const u=new SpeechSynthesisUtterance(t);u.voice=VO;u.lang=VO.lang;u.rate=S.rate;speechSynthesis.speak(u)}catch(e){}}}
+
+/* ---------- басты бет ---------- */
+$('heroScene').innerHTML=`<svg viewBox="0 0 600 300" role="img" aria-label="Бөлме: сөре, үстел және күнделікті заттар"><defs><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e2ecff"/><stop offset="1" stop-color="#ece5ff"/></linearGradient><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#93bdff"/><stop offset="1" stop-color="#d8cbff"/></linearGradient></defs>
+<rect width="600" height="300" fill="url(#hw)"/>
+<rect x="236" y="24" width="128" height="96" rx="6" fill="url(#hs)" stroke="#fff" stroke-width="6"/><circle cx="336" cy="48" r="10" fill="#fff4c9"/><path d="M242 114q20-24 40-8q18-16 36 0q22-14 40 8z" fill="#b5d8c4"/><path d="M300 24v96M236 72h128" stroke="#fff" stroke-width="5"/>
+<rect x="214" y="12" width="172" height="6" rx="3" fill="#8d7bd0"/><path d="M220 18h24q-8 58 4 112h-28z" fill="#b8a9f5"/><path d="M356 18h24v112h-28q12-54 4-112z" fill="#b8a9f5"/>
+<circle cx="46" cy="64" r="22" fill="#fff" stroke="#8d7bd0" stroke-width="4"/><path d="M46 64V50M46 64l10 6" stroke="#2b2d5c" stroke-width="3" stroke-linecap="round"/>
+<rect x="468" y="48" width="74" height="56" rx="4" fill="#fff" stroke="#c9bff2" stroke-width="4"/><path d="M476 96l20-24 14 12 10-8 14 20z" fill="#93bdff"/><circle cx="525" cy="64" r="5" fill="#fff4c9"/>
+<rect y="246" width="600" height="54" fill="#cdd7f6"/><path d="M0 246H600" stroke="#b6c2ee" stroke-width="3"/><ellipse cx="450" cy="270" rx="150" ry="15" fill="#b8a9f5" opacity=".4"/>
+<g transform="translate(0 60)">${inner('shelf',ROOM.shelf)}</g><g transform="translate(300 60)">${inner('table',ROOM.table)}</g></svg>`;
+if($('facts'))$('facts').innerHTML=[[5,'блок'],[12,'тапсырма'],[UNITS,'материалдық бірлік'],[3,'орындау нұсқасы']].map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('');
+function icon(k){
+ if(REL[k])return schema(k).replace(/<\/svg>.*$/,'</svg>').replace('<span class="sch">','');
+ if(k==='bars')return '<svg viewBox="0 0 70 70"><rect x="12" y="30" width="12" height="30" rx="3" fill="#8ec5ff"/><rect x="29" y="16" width="12" height="44" rx="3" fill="#8b7cf6"/><rect x="46" y="40" width="12" height="20" rx="3" fill="#4f8df7"/></svg>';
+ if(k==='chain')return '<svg viewBox="0 0 70 70"><circle cx="14" cy="35" r="8" fill="#8ec5ff"/><circle cx="35" cy="35" r="8" fill="#8b7cf6"/><circle cx="56" cy="35" r="8" fill="#4f8df7"/><path d="M22 35h5M43 35h5" stroke="#5544d4" stroke-width="3"/></svg>';
+ return '<svg viewBox="0 0 70 70"><path d="M8 35H62" stroke="#c7d8ff" stroke-width="6" stroke-linecap="round"/><circle cx="18" cy="35" r="8" fill="#8b7cf6"/><circle cx="52" cy="35" r="8" fill="#4f8df7"/><path d="M30 28l8 7-8 7" stroke="#5544d4" stroke-width="3" fill="none"/></svg>';
+}
+function renderBlocks(){
+ $('blocks').innerHTML=BL.map((b,i)=>`<div class="blk"><div class="blk-h"><h3>${['I','II','III','IV','V'][i]}. ${b[0]}</h3><span>${b[1]}</span></div><div class="tasks">${T.filter(t=>t.b===i).map(t=>{const L=LOG[t.id];const p=L?Math.round(L.res.filter(x=>x==='s').length/L.res.length*100):0;
+  return `<button class="card task" data-t="${t.id}"><div class="row"><span class="no">${t.id}-тапсырма</span><span class="ic">${icon(t.ic)}</span></div><h4>${t.t}</h4><p>${t.d}</p><div class="meta">${t.it.length} бірлік${L?` · соңғы нәтиже: ${p}% көмексіз`:''}</div><div class="prog"><i style="width:${p}%"></i></div></button>`}).join('')}</div></div>`).join('');
+}
+const modeBtns=[...document.querySelectorAll('#modeSeg button')];
+const setMode=m=>{S.mode=m;modeBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));save()};
+modeBtns.forEach(b=>b.onclick=()=>setMode(b.dataset.m));setMode(S.mode);
+$('snd').checked=S.sound;$('snd').onchange=e=>{S.sound=e.target.checked;save()};
+$('vsrc').value=S.vsrc||'auto';$('vsrc').onchange=e=>{S.vsrc=e.target.value;save();vstat()};
+$('rate').value=String(S.rate);$('rate').onchange=e=>{S.rate=+e.target.value;save()};
+$('blocks').onclick=e=>{const b=e.target.closest('[data-t]');if(b)openTask(+b.dataset.t)};
+
+/* ---------- ойнатқыш ---------- */
+let C=null; // ағымдағы тапсырма күйі
+const easy=()=>S.mode==='easy',hard=()=>S.mode==='hard';
+function relsFor(ref,rel,n){const all=REF[ref][2];const o=all.includes(OPP[rel])?[OPP[rel]]:[];const rest=shuf(all.filter(r=>r!==rel&&!o.includes(r)));return shuf([rel,...o,...rest].slice(0,n))}
+const mk=(t,kw=[])=>{t=esc(t);kw.forEach(k=>{t=t.replace(esc(k),`<mark>${esc(k)}</mark>`)});return t};
+function openTask(id){const t=T.find(x=>x.id===id);C={t,i:0,res:[]};$('pl').hidden=false;document.body.style.overflow='hidden';
+ $('plB').textContent=`${['I','II','III','IV','V'][t.b]} блок · ${BL[t.b][0]} · ${id}-тапсырма`;$('plT').textContent=t.t;$('plR').textContent=t.r;$('plC').hidden=false;item();$('plX').focus()}
+function close(){$('pl').hidden=true;document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){};renderBlocks();renderProt()}
+$('plX').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pl').hidden)close()});
+function dots(){$('plD').innerHTML=C.t.it.map((_,i)=>`<i class="${i<C.res.length?(C.res[i]==='s'?'s':'h'):i===C.i?'cur':''}"></i>`).join('')}
+function item(){
+ Object.assign(C,{ai:false,help:0,err:0,done:false,step:0,built:[],ord:[]});
+ const it=C.t.it[C.i],k=C.t.k;const P=$('plP'),St=$('plS'),A=$('plA'),Sc=$('plSc');
+ P.className='prompt';St.innerHTML='';St.className='stage';A.innerHTML='';A.className='';Sc.hidden=true;Sc.innerHTML='';$('plAI').hidden=true;$('plAI').textContent='';$('bAI').disabled=false;$('plF').textContent='';$('plF').className='fb';$('bNext').disabled=true;$('bNext').textContent=C.i===C.t.it.length-1?'Аяқтау':'Келесі';
+ A.onclick=null;St.onclick=null;dots();hlv();
+ let say='',kw=[],sch='',hide=false;C.cue=null;C.glow=null;
+ const n=easy()?2:4;
+ if(k==='pick'||k==='listen'){const [o,ref,rel]=it;say=sent(o,ref,rel);kw=[SH(rel)?REL[rel][0].split(' ')[0]:REL[rel][0]];sch=schema(rel);hide=k==='listen'||hard();
+  A.className='ans';A.innerHTML=relsFor(ref,rel,n).map(r=>`<button class="opt pic" data-r="${r}" aria-label="сурет">${scene(ref,[[o,r]])}</button>`).join('');
+  A.onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(b.dataset.r===rel,b)};C.cue=()=>A.querySelector(`[data-r="${rel}"]`)}
+ else if(k==='place'||k==='place2'){
+  const ref=k==='place'?it[1]:it[0],steps=k==='place'?[[it[0],it[2]]]:it[1];
+  say=instr(steps[0][0],ref,steps[0][1])+' қойыңыз.';
+  if(steps.length>1)say=`Алдымен ${instr(steps[0][0],ref,steps[0][1]).replace(/^./,c=>c.toLowerCase())} қойыңыз, сосын ${instr(steps[1][0],ref,steps[1][1]).replace(/^./,c=>c.toLowerCase())} қойыңыз.`;
+  kw=steps.map(s=>REL[s[1]][1]);sch=steps.map(s=>schema(s[1])).join('');hide=hard();C.ref=ref;C.steps=steps;C.placed=[];placeStage();
+  C.cue=()=>St.querySelector(`.zone[data-r="${C.steps[C.step][1]}"]`)}
+ else if(k==='yesno'){const [ref,items,txt,a,w]=it;say=txt;kw=[w];sch=`<span class="t">Сөйлемде бірінші аталған зат «${esc(w)}» тұр ма?</span><b>${esc(txt.split(' ')[0])}</b> → ${schema(Object.keys(REL).find(r=>REL[r][0].startsWith(w))||items[0][1])}`;
+  St.innerHTML=scene(ref,items);A.className='ans';A.innerHTML='<button class="opt" data-a="1">Иә</button><button class="opt" data-a="0">Жоқ</button>';
+  A.onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.a===a,b)};C.cue=()=>A.querySelector(`[data-a="${a}"]`)}
+ else if(k==='gap'){const [o,ref,rel]=it;const w=SH(rel)?REL[rel][0].split(' ')[0]:REL[rel][0];
+  const full=sent(o,ref,rel);say=full;C.gapHtml=esc(full).replace(esc(w),'<span class="gap" id="gp">?</span>');sch=schema(rel);
+  St.innerHTML=scene(ref,[[o,rel]]);const opts=relsFor(ref,rel,n).map(r=>SH(r)?REL[r][0].split(' ')[0]:REL[r][0]);
+  A.className='ans';A.innerHTML=opts.map(x=>`<button class="opt" data-w="${esc(x)}">${esc(x)}</button>`).join('');
+  A.onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=b.dataset.w===w;if(ok)$('gp').textContent=w;answer(ok,b)};C.cue=()=>A.querySelector(`[data-w="${w}"]`);C.say0='Суретке қараңыз. Сөйлемді толықтырыңыз.'}
+ else if(k==='build'){const [o,ref,rel]=it;const full=sent(o,ref,rel);say=full;sch=schema(rel);kw=[REL[rel][0]];
+  const tok=SH(rel)?[OBJ[o][0],...REL[rel][0].split(' ')]:[OBJ[o][0],REF[ref][1],REL[rel][0]];C.tok=tok;
+  const pool=shuf([...tok,...(easy()?[]:[REL[OPP[rel]]?REL[OPP[rel]][0]:'']).filter(Boolean)]);
+  St.innerHTML=scene(ref,[[o,rel]]);if(easy())C.built=[tok[0]];
+  A.innerHTML=`<div class="slots" id="sl"></div><div class="ans" id="tl">${pool.map((x,i)=>`<button class="opt" data-i="${i}" data-w="${esc(x)}">${esc(x)}</button>`).join('')}</div><button class="btn" id="clr" style="margin-top:10px">Тазалау</button>`;
+  if(easy()){const f=A.querySelector(`[data-w="${esc(tok[0])}"]`);if(f)f.disabled=true}
+  slots();A.onclick=e=>{if(e.target.id==='clr'){if(C.done)return;C.built=easy()?[tok[0]]:[];A.querySelectorAll('#tl .opt').forEach(b=>b.disabled=easy()&&b.dataset.w===tok[0]);slots();return}
+   const b=e.target.closest('#tl .opt');if(!b||b.disabled||C.done)return;b.disabled=true;C.built.push(b.dataset.w);slots();
+   if(C.built.length===tok.length){const ok=C.built.join(' ')===tok.join(' ');answer(ok,null);if(!ok)setTimeout(()=>{$('clr').click()},700)}};
+  C.cue=()=>A.querySelector(`#tl .opt[data-w="${esc(tok[C.built.length]||'')}"]:not(:disabled)`);C.say0='Суретке қараңыз да, сөйлем құрастырыңыз.'}
+ else if(k==='choice'){say=it.t+' '+it.q;kw=it.kw;hide=hard()&&C.t.id!==10;
+  if(it.bars)sch=`<div class="vb">${it.bars.map(([l,v])=>`<div><i style="height:${v*30}px"></i>${esc(l)}</div>`).join('')}</div><span class="t">Сызба: «-нан/-нен» жалғауы бар сөз — салыстыратын негіз</span>`;
+  if(it.ch)sch=`<div class="chain">${it.ch.map((x,i)=>`${i?'→':''}<span>${esc(x)}</span>`).join('')}</div><span class="t">Тізбектің соңғы сөзі — негізгі зат; алдындағысы — оның иесі</span>`;
+  if(it.tl)sch=`<div class="chain">${it.tl.map((x,i)=>`${i?'→':''}<span>${i+1}. ${esc(x)}</span>`).join('')}</div><span class="t">Уақыт сызығы: солдан оңға қарай</span>`;
+  let o=it.o.slice();if(easy()&&o.length>2)o=[it.a,o.find(x=>x!==it.a)];
+  A.className='ans';A.innerHTML=shuf(o).map(x=>`<button class="opt" data-w="${esc(x)}">${esc(x)}</button>`).join('');
+  A.onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(b.dataset.w===it.a,b)};C.cue=()=>A.querySelector(`[data-w="${esc(it.a)}"]`)}
+ else if(k==='order'){say=it.t+' '+it.q;kw=it.kw;sch=`<div class="chain">${it.p.map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="t">Сөйлемді екі бөлікке бөліп қараңыз</span>`;
+  if(easy())C.ord=[it.s[0]];
+  A.innerHTML=`<div class="slots" id="sl"></div><div class="ans" id="tl">${shuf(it.s).map(x=>`<button class="opt" data-w="${esc(x)}" ${easy()&&x===it.s[0]?'disabled':''}>${esc(x)}</button>`).join('')}</div>`;
+  C.built=C.ord;slots();A.onclick=e=>{const b=e.target.closest('#tl .opt');if(!b||b.disabled||C.done)return;b.disabled=true;C.built.push(b.dataset.w);slots();
+   if(C.built.length===it.s.length){const ok=C.built.join('|')===it.s.join('|');answer(ok,null);if(!ok)setTimeout(()=>{C.built=easy()?[it.s[0]]:[];A.querySelectorAll('#tl .opt').forEach(b=>b.disabled=easy()&&b.dataset.w===it.s[0]);slots()},700)}};
+  C.cue=()=>A.querySelector(`#tl .opt[data-w="${esc(it.s[C.built.length]||'')}"]:not(:disabled)`)}
+ else if(k==='room'){say=it.q;kw=it.kw;hide=hard();St.className='stage room';St.innerHTML=room(easy()?it.ref:'');C.glow=it.ref;
+  const nm=it.ref?OBJ[it.ref][0]:'Үстел';sch=`<span class="t">Алдымен тірек затты табыңыз: <b>${esc(nm)}</b>. Сосын бағытқа қараңыз:</span>${schema(it.r)}`;
+  St.onclick=e=>{const g=e.target.closest('.ob');if(!g||C.done||g.classList.contains('no'))return;const ok=g.dataset.o===it.a;if(!ok)g.classList.add('no');answer(ok,ok?g:null)};
+  C.cue=()=>St.querySelector(`.ob[data-o="${it.a}"]`)}
+ if(!C.glow&&Array.isArray(it)&&OBJ[it[0]])C.glow=it[0];
+ C.say=sayOf(C.t,it);C.kw=kw;C.sch=sch;C.hide=hide;
+ P.innerHTML=hide?`<span class="hid">▶ Тапсырманы тыңдаңыз — мәтін жасырын</span>`:(k==='gap'?C.gapHtml:k==='build'?'Суретке сай сөйлем құрастырыңыз.':k==='choice'||k==='order'?`${mk(it.t,kw)}<span class="q">${esc(it.q)}</span>`:mk(say,kw));
+ if(easy()){P.classList.add('kwon');if(sch){Sc.innerHTML=sch;Sc.hidden=false}}
+ setTimeout(()=>speak(C.say0||say),250);
+}
+function recue(){document.querySelectorAll('#plM .cue').forEach(x=>x.classList.remove('cue'));const c=C.cue&&C.cue();if(c)c.classList.add('cue')}
+function slots(){if(C.help>=3&&!C.done)setTimeout(recue);const s=$('sl');if(s)s.innerHTML=C.built.length?C.built.map(x=>`<span>${esc(x)}</span>`).join(''):'<span class="note" style="background:none;font-weight:400">Карточкаларды ретімен басыңыз</span>'}
+function placeStage(){const St=$('plS'),A=$('plA');const [o,r]=C.steps[C.step];
+ const cand=easy()?relsFor(C.ref,r,2):REF[C.ref][2];
+ St.innerHTML=svg(inner(C.ref,C.placed)+zones(C.ref,cand.filter(x=>!C.placed.some(p=>p[1]===x))));
+ A.innerHTML=`<div class="tray"><div class="chipo" id="chip" aria-label="${OBJ[o][0]}">${svg(`<g transform="translate(150 150) scale(2.6)">${draw(o)}</g>`)}</div><div><b>${OBJ[o][0]}</b><div class="note">${C.steps.length>1?`${C.step+1}-қадам · `:''}Сүйреңіз немесе орынды басыңыз</div></div></div>`;
+ St.onclick=e=>{const z=e.target.closest('.zone');if(z)drop(z)};
+ const ch=$('chip');ch.onpointerdown=ev=>{ev.preventDefault();const g=ch.cloneNode(true);g.classList.add('drag');g.removeAttribute('id');document.body.appendChild(g);
+  const mv=e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';St.querySelectorAll('.zone').forEach(z=>z.classList.remove('over'));const el=document.elementFromPoint(e.clientX,e.clientY);const z=el&&el.closest&&el.closest('.zone');if(z)z.classList.add('over')};mv(ev);
+  const up=e=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);g.remove();const el=document.elementFromPoint(e.clientX,e.clientY);const z=el&&el.closest&&el.closest('.zone');St.querySelectorAll('.zone').forEach(z=>z.classList.remove('over'));if(z)drop(z)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)}}
+function drop(z){if(C.done)return;const [o,r]=C.steps[C.step];
+ if(z.dataset.r!==r){z.classList.add('no');answer(false,null);return}
+ C.placed.push([o,r]);if(C.step<C.steps.length-1){C.step++;good();placeStage();if(C.help>=3)recue();return}
+ $('plS').innerHTML=svg(inner(C.ref,C.placed));$('plA').innerHTML='';answer(true,null)}
+function hlv(){[...$('hlv').children].forEach((d,i)=>d.classList.toggle('on',i<C.help));$('bHelp').textContent=C.help>=3?'Көмек (толық)':`Көмек · ${C.help+1}-саты`;$('bHelp').disabled=C.help>=3||C.done}
+function help(){if(C.done||C.help>=3)return;C.help++;applyHelp();hlv()}
+function applyHelp(){const P=$('plP');
+ if(C.help>=1){P.classList.add('kwon');if(C.hide){C.hide=false;const it=C.t.it[C.i];P.innerHTML=C.t.k==='choice'?`${mk(it.t,C.kw)}<span class="q">${esc(it.q)}</span>`:mk(C.say,C.kw)}speak(C.say);
+  if(C.glow)$('plS').querySelectorAll(`.ob[data-o="${C.glow}"]`).forEach(g=>g.classList.add('glow'))}
+ if(C.help>=2&&C.sch){$('plSc').innerHTML=C.sch;$('plSc').hidden=false}
+ if(C.help>=3){const c=C.cue&&C.cue();if(c)c.classList.add('cue')}}
+function answer(ok,el){if(C.done)return;const F=$('plF');
+ if(ok){C.done=true;if(el)el.classList.add('ok');document.querySelectorAll('#plM .cue').forEach(x=>x.classList.remove('cue'));
+  const r=C.err===0&&C.help===0&&!C.ai?'s':'h';C.res.push(r);C.hs=(C.hs||0)+C.help;C.es=(C.es||0)+C.err;
+  F.className='fb ok';F.textContent=r==='s'?'Дұрыс! Өз бетіңізше орындадыңыз.':'Дұрыс. Көмекпен орындалды.';good();
+  $('bNext').disabled=false;$('bHelp').disabled=true;dots();setTimeout(()=>speak(C.t.k==='gap'||C.t.k==='build'?C.say:'Дұрыс'),350);$('bNext').focus()}
+ else{C.err++;if(el)el.classList.add('no'),el.disabled=true;F.className='fb no';F.textContent='Тағы бір рет қарап көріңіз.';bad();if(C.help<1)help()}}
+$('bHelp').onclick=help;$('bSay').onclick=()=>speak(C.say);
+$('bNext').onclick=()=>{if(C.i<C.t.it.length-1){C.i++;item()}else finish()};
+function finish(){const s=C.res.filter(x=>x==='s').length,n=C.res.length;
+ LOG[C.t.id]={res:C.res,mode:S.mode,h:C.hs||0,e:C.es||0,d:new Date().toLocaleDateString('kk-KZ')};save();dots();
+ const nx=T.find(x=>x.id===C.t.id+1);
+ $('plP').innerHTML='';$('plS').innerHTML='';$('plSc').hidden=true;$('plF').textContent='';$('plC').hidden=true;
+ $('plA').innerHTML=`<div class="sum"><div class="note">Тапсырма аяқталды</div><div class="big">${s} / ${n}</div><p>көмексіз дұрыс орындалды · көмек сатылары: ${C.hs||0} · қате: ${C.es||0}</p><div class="cta" style="justify-content:center"><button class="btn" id="again">Қайталау</button>${nx?`<button class="btn pri" id="nxt">Келесі: ${esc(nx.t)}</button>`:'<button class="btn pri" id="toP">Хаттаманы ашу</button>'}</div></div>`;
+ $('plA').onclick=e=>{if(e.target.id==='again')openTask(C.t.id);if(e.target.id==='nxt')openTask(nx.id);if(e.target.id==='toP'){close();location.hash='protocol'}}}
+
+/* ---------- хаттама ---------- */
+const ML={easy:'жеңілдетілген',base:'негізгі',hard:'күрделендірілген'};
+function renderProt(){let S2=0,N=0;
+ $('protT').tBodies[0].innerHTML=T.map(t=>{const L=LOG[t.id];if(!L)return `<tr><td>${t.id}. ${t.t}</td><td>—</td><td class="n">${t.it.length}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>`;
+  const s=L.res.filter(x=>x==='s').length,n=L.res.length;S2+=s;N+=n;return `<tr><td>${t.id}. ${t.t}</td><td>${ML[L.mode]}</td><td class="n">${n}</td><td class="n">${s}</td><td class="n">${n-s}</td><td class="n">${L.e}</td><td class="n"><b>${Math.round(s/n*100)}%</b></td></tr>`}).join('');
+ $('pAll').textContent=N?Math.round(S2/N*100)+'%':'—';
+ $('pBars').innerHTML=BL.map((b,i)=>{let s=0,n=0;T.filter(t=>t.b===i).forEach(t=>{const L=LOG[t.id];if(L){n+=L.res.length;s+=L.res.filter(x=>x==='s').length}});const p=n?Math.round(s/n*100):0;
+  return `<div><div style="display:flex;justify-content:space-between;font-size:14px"><span>${['I','II','III','IV','V'][i]}. ${b[0]}</span><b>${n?p+'%':'—'}</b></div><div class="prog"><i style="width:${p}%"></i></div></div>`}).join('')}
+$('pCopy').onclick=async()=>{const lines=[`«Бағдар» хаттамасы — ${$('pName').value} — ${new Date().toLocaleDateString('kk-KZ')}`];
+ T.forEach(t=>{const L=LOG[t.id];if(L){const s=L.res.filter(x=>x==='s').length;lines.push(`${t.id}. ${t.t} (${ML[L.mode]}): ${s}/${L.res.length} көмексіз, көмек сатылары ${L.h}, қате ${L.e}`)}});
+ lines.push('Жалпы көмексіз орындау: '+$('pAll').textContent);
+ try{await navigator.clipboard.writeText(lines.join('\n'));$('pMsg').textContent='Хаттама көшірілді.'}catch(e){$('pMsg').textContent='Көшіру мүмкін болмады — кестені қолмен белгілеп көшіріңіз.'}};
+$('pClr').onclick=()=>{LOG={};save();renderProt();renderBlocks();$('pMsg').textContent='Хаттама тазартылды.'};
+renderBlocks();renderProt();
+/* ---------- барлық сөйлемдер (дауыс жазбасы үшін) ---------- */
+function sayOf(t,it){const k=t.k,lc=x=>x.replace(/^./,c=>c.toLowerCase());
+ if(k==='pick'||k==='listen'||k==='gap'||k==='build')return sent(it[0],it[1],it[2]);
+ if(k==='place')return instr(it[0],it[1],it[2])+' қойыңыз.';
+ if(k==='place2'){const [ref,st]=it;return `Алдымен ${lc(instr(st[0][0],ref,st[0][1]))} қойыңыз, сосын ${lc(instr(st[1][0],ref,st[1][1]))} қойыңыз.`}
+ if(k==='yesno')return it[2];if(k==='room')return it.q;return it.t+' '+it.q}
+const SEEN=new Set();const PH=T.map(t=>[t,t.it.map(it=>sayOf(t,it)).filter(x=>!SEEN.has(x)&&SEEN.add(x))]).filter(([,a])=>a.length);
+PH.push([{id:0,t:'Жалпы сөздер'},['Дұрыс','Суретке қараңыз. Сөйлемді толықтырыңыз.','Суретке қараңыз да, сөйлем құрастырыңыз.']]);
+const ALLPH=PH.reduce((n,[,a])=>n+a.length,0);
+
+/* ---------- аудио: IndexedDB ---------- */
+let IDB=null;
+const idbOpen=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('bagdar',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const idbDo=(mode,fn)=>new Promise((res,rej)=>{const tx=IDB.transaction('audio',mode);fn(tx.objectStore('audio'));tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+let NUMK={};
+function renderAud(){const HAS=x=>AUD[x]||AUDIO[x];const n=PH.reduce((c,[,a])=>c+a.filter(HAS).length,0);$('audCnt').textContent=`${n} / ${ALLPH} жазылған`;let q=0;
+ NUMK={};let qn=0;PH.forEach(([,a])=>a.forEach(x=>NUMK[x]=++qn));
+ $('audList').innerHTML=PH.map(([t,a])=>`<details${t.id===1?' open':''}><summary>${t.id?t.id+'. ':''}${esc(t.t)} · ${a.filter(HAS).length}/${a.length}</summary>${a.map(x=>{const id='af'+(q++);
+  return `<div class="ar"><span class="num">${String(NUMK[x]).padStart(2,'0')}</span><span class="tx">${esc(x)}</span><button class="btn rec" data-rec="${esc(x)}">● Жазу</button><span class="st${HAS(x)?' on':''}">${AUD[x]?'✓ жаңа жазба':AUDIO[x]?'✓ сайтта':'жазба жоқ'}</span><label class="btn" for="${id}">${HAS(x)?'Ауыстыру':'Файл жүктеу'}</label><input type="file" accept="audio/*" id="${id}" data-k="${esc(x)}">${HAS(x)?`<button class="btn" data-play="${esc(x)}">▶</button>`:''}${AUD[x]?`<button class="btn" data-del="${esc(x)}">Өшіру</button>`:''}</div>`}).join('')}</details>`).join('')
+  +(IDB?'':'<p class="note">Бұл браузер жазбаларды сақтай алмайды — файлдарды чатқа жіберіңіз, олар сайтқа енгізіледі.</p>');vstat()}
+$('audList').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0],k=e.target.dataset.k;if(!f||!IDB)return;
+ try{await idbDo('readwrite',st=>st.put(f,k));if(AUD[k])URL.revokeObjectURL(AUD[k]);AUD[k]=URL.createObjectURL(f);audMsg('Файл сақталды.');const op=[...$('audList').querySelectorAll('details')].map(d=>d.open);renderAud();$('audList').querySelectorAll('details').forEach((d,i)=>d.open=op[i])}catch(err){alertNote('Жазба сақталмады.')}});
+$('audList').addEventListener('click',async e=>{const r=e.target.dataset.rec;if(r){if(REC&&REC.k!==r){audMsg('Алдымен ағымдағы жазуды тоқтатыңыз.');return}startRec(r,e.target);return}const p=e.target.dataset.play,d=e.target.dataset.del;
+ if(p){try{hush();CUR=new Audio(AUD[p]||AUDIO[p]);await CUR.play()}catch(err){}}
+ if(d){try{await idbDo('readwrite',st=>st.delete(d));URL.revokeObjectURL(AUD[d]);delete AUD[d];const op=[...$('audList').querySelectorAll('details')].map(x=>x.open);renderAud();$('audList').querySelectorAll('details').forEach((x,i)=>x.open=op[i])}catch(err){}}});
+function alertNote(m){$('audCnt').textContent=m}
+(async()=>{try{IDB=await idbOpen();await idbDo('readonly',st=>{const r=st.openCursor();r.onsuccess=()=>{const c=r.result;if(c){AUD[c.key]=URL.createObjectURL(c.value);c.continue()}}})}catch(e){IDB=null}renderAud()})();
+renderAud();
+
+/* ---------- сайттың ішінде дауыс жазу ---------- */
+let REC=null;
+const micOK=()=>{try{const pp=document.permissionsPolicy||document.featurePolicy;return !pp||!pp.allowsFeature||pp.allowsFeature('microphone')}catch(e){return true}};
+const audMsg=m=>{$('audMsg').textContent=m};
+function keepOpen(fn){const op=[...$('audList').querySelectorAll('details')].map(d=>d.open);fn();$('audList').querySelectorAll('details').forEach((d,i)=>d.open=op[i])}
+async function saveRec(k,blob){if(!IDB){audMsg('Бұл браузер жазбаны сақтай алмайды.');return}
+ await idbDo('readwrite',st=>st.put(blob,k));if(AUD[k])URL.revokeObjectURL(AUD[k]);AUD[k]=URL.createObjectURL(blob);keepOpen(renderAud);audMsg('Жазба сақталды. ▶ басып тыңдап көріңіз.')}
+function phoneRecorder(k){const inp=[...$('audList').querySelectorAll('input[type=file]')].find(i=>i.dataset.k===k);if(!inp)return;inp.setAttribute('capture','');inp.click();setTimeout(()=>inp.removeAttribute('capture'),1500);
+ audMsg('Микрофон тікелей ашылмады — телефонның дыбыс жазғышы ашылады. Жазып болған соң «Дайын/Сақтау» батырмасын басыңыз, жазба осында өзі сақталады.')}
+async function startRec(k,btn){
+ if(REC){REC.mr.stop();return}
+ if(!micOK()||!navigator.mediaDevices||!window.MediaRecorder){phoneRecorder(k);return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){phoneRecorder(k);return}
+ const mr=new MediaRecorder(stream),ch=[];REC={k,mr};mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());REC=null;const blob=new Blob(ch,{type:mr.mimeType||'audio/webm'});if(blob.size)await saveRec(k,blob);else keepOpen(renderAud)};
+ mr.start();hush();btn.textContent='■ Тоқтату';btn.classList.add('recon');audMsg('Жазылып жатыр… Сөйлемді оқып, «■ Тоқтату» басыңыз.')}
+/* ---------- барлық жазбаны бір ZIP файлға жинау ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=~0;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (~c)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cent=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),d=f.data,c=crc32(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(h.buffer),nm,d);
+  const g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint16(8,0x0800,true);g.setUint16(14,0x21,true);g.setUint32(16,c,true);g.setUint32(20,d.length,true);g.setUint32(24,d.length,true);g.setUint16(28,nm.length,true);g.setUint32(42,off,true);
+  cent.push(new Uint8Array(g.buffer),nm);off+=30+nm.length+d.length}
+ const cs=cent.reduce((s,a)=>s+a.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cent,new Uint8Array(e.buffer)],{type:'application/zip'})}
+const EXT=t=>/mpeg|mp3/.test(t)?'mp3':/mp4|m4a|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':/wav/.test(t)?'wav':'webm';
+
+$('audZip').onclick=async()=>{const ks=Object.keys(AUD);if(!ks.length){audMsg('Әзірге жазба жоқ.');return}
+ try{const files=[];for(const k of ks){const b=await (await fetch(AUD[k])).blob();files.push({name:String(NUMK[k]||0).padStart(2,'0')+'.'+EXT(b.type),data:new Uint8Array(await b.arrayBuffer())})}
+  files.push({name:'tizim.txt',data:new TextEncoder().encode(ks.map(k=>String(NUMK[k]||0).padStart(2,'0')+' — '+k).join('\n'))});
+  const url=URL.createObjectURL(zip(files));const link=document.createElement('a');link.href=url;link.download='Bagdar-dauys.zip';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);audMsg('ZIP файлын жүктеу басталды.')}
+ catch(e){audMsg('Файл сақталмады. Қайта басып көріңіз.')}};
+
+/* ---------- API-сіз AI көмекші ---------- */
+function autoStats(){return T.flatMap(t=>{const l=LOG[t.id];if(!l||!Array.isArray(l.res)||!l.res.length)return [];const n=l.res.length,s=l.res.filter(x=>x==='s').length;return [{t,n,s,p:Math.round(100*s/n),h:l.h||0,e:l.e||0}]})}
+function autoProtocol(){const a=autoStats();if(!a.length)return 'Хаттамада әзірге аяқталған тапсырма жоқ. Тренажёрдан тапсырманы аяқтаңыз, содан кейін талдауды қайта ашыңыз.';const n=a.reduce((v,x)=>v+x.n,0),s=a.reduce((v,x)=>v+x.s,0),low=[...a].sort((x,y)=>x.p-y.p||y.e-x.e)[0];return `ХАТТАМАНЫ ТАЛДАУ\n\nАяқталған тапсырма: ${a.length}/${T.length}\nКөмексіз дұрыс орындау: ${s}/${n} (${Math.round(100*s/n)}%).\n\n${a.map(x=>`${x.t.id}. ${x.t.t}: ${x.s}/${x.n} (${x.p}%), көмек сатылары: ${x.h}, қате: ${x.e}`).join('\n')}\n\nҰсыныс: ${low.t.t} тапсырмасынан бастаңыз. ${low.p<100?'Алдымен жеңіл нұсқаны, көрнекі тіректі және бір қадамдық нұсқауды қолданыңыз.':'Нәтижені жаңа тілдік материалмен бекітіп, қажет болса күрделендіріңіз.'}\n\nБұл оқу көрсеткіштерінің сипаттамасы, клиникалық диагноз емес.`}
+function autoSentences(q=''){const candidates=[];const match=Object.keys(REL).filter(r=>REL[r].some(x=>q.toLowerCase().includes(x.toLowerCase())));for(const ref of Object.keys(REF))for(const r of REF[ref][2]){if(match.length&&!match.includes(r))continue;for(const o of Object.keys(OBJ))candidates.push(sent(o,ref,r));}return 'ЖАҢА 4 СӨЙЛЕМ\n\n'+shuf([...new Set(candidates)]).slice(0,4).map((x,i)=>`${i+1}. ${x}`).join('\n')+'\n\nАлдымен сөйлемді оқытыңыз, кейін затты көрсетуді немесе орналастыруды сұраңыз.'}
+function autoPlan(){const a=autoStats().sort((x,y)=>x.p-y.p||y.e-x.e);const t=a.length?a[0].t:T[0];return `20 МИНУТТЫҚ САБАҚ ЖОСПАРЫ\n\n0–3 мин: амандасу, таныс заттарды атау.\n3–7 мин: кеңістік ұғымдарын заттармен көрсету (үстінде, астында, ішінде).\n7–12 мин: «${t.t}» тапсырмасын орындау, қажет болса жеңіл нұсқаны пайдалану.\n12–17 мин: төрт жаңа сөйлем бойынша затты орналастыру немесе суретті таңдау.\n17–20 мин: өз бетінше қайталау, нәтижені хаттамаға белгілеу, мадақтау.\n\nҚарқынды адамның мүмкіндігіне қарай бейімдеңіз; шаршаған кезде үзіліс беріңіз. Бұл үлгі, маман жеке қажеттілікке сай өзгертеді.`}
+function autoShow(text){$('aiOut').textContent=text;$('aiSt').textContent='Жергілікті құрал · дайын'}
+function runHelper(fn){try{autoShow(fn())}catch(e){console.error(e);$('aiOut').textContent='Сұрауды орындау мүмкін болмады. Басқа батырманы басып көріңіз.';$('aiSt').textContent='Жергілікті құрал · қате';}}
+let aiHistory=[],aiBusy=false;
+const aiSystem='Сен «Бағдар — кеңістік пен сөз» қазақ тіліндегі оқу сайтының AI көмекшісісің. Сайт семантикалық афазияға арналған кеңістік, салыстыру, уақыт пен логикалық-грамматикалық құрылым жаттығуларын қамтиды. Кез келген орынды тақырыптағы сұраққа нақты әрі түсінікті жауап бер. Әдетте қазақша жауап бер, пайдаланушы басқа тіл сұраса, сол тілде жауап бер. Алдыңғы хабарларды ескер. Логопедиялық сұрақтарда білім беру мақсатында жауап бер, диагноз қойма, клиникалық шешімдерді маманмен талқылауды ұсын. Дерек белгісіз болса, ашық айт. Жауапты ойдан шығарма.';
+function aiMessageText(r){if(typeof r==='string')return r;const c=r?.message?.content;if(typeof c==='string')return c;if(Array.isArray(c))return c.map(x=>x?.text||'').join('\n');return '';}
+async function askRealAI(){
+ const q=$('aiIn').value.trim();if(!q){$('aiSt').textContent='Алдымен сұрақ жазыңыз.';return;}if(aiBusy)return;
+ if(!window.puter?.ai?.chat){$('aiSt').textContent='AI қызметі жүктелмеді. Интернетті тексеріп, бетті жаңартыңыз.';return;}
+ aiBusy=true;$('aiGo').disabled=true;$('aiReset').disabled=true;for(const b of document.querySelectorAll('#ai [data-q]'))b.disabled=true;
+ $('aiSt').textContent='Gemini-ге қосылуда… Қажет болса, Puter терезесінде кіріңіз.';
+ try{
+   const msgs=[{role:'system',content:aiSystem},...aiHistory.slice(-12),{role:'user',content:q}];
+   const res=await window.puter.ai.chat(msgs,{model:'gemini-3.5-flash-lite',normalize:true});
+   const answer=aiMessageText(res).trim();if(!answer)throw new Error('Бос жауап');
+   aiHistory.push({role:'user',content:q},{role:'assistant',content:answer});aiHistory=aiHistory.slice(-12);
+   $('aiOut').textContent=answer;$('aiIn').value='';$('aiSt').textContent='Gemini AI · жауап дайын. Келесі сұрақты жаза аласыз.';
+ }catch(e){console.error(e);$('aiSt').textContent='AI жауап бере алмады. Puter аккаунтына кіргеніңізді, интернет пен пайдалану лимитін тексеріңіз. Қалқымалы терезеге рұқсат беріп, қайта басыңыз.';}
+ finally{aiBusy=false;$('aiGo').disabled=false;$('aiReset').disabled=false;for(const b of document.querySelectorAll('#ai [data-q]'))b.disabled=false;}
+}
+for(const b of document.querySelectorAll('#ai [data-q]'))b.onclick=()=>runHelper(()=>b.dataset.q==='prot'?autoProtocol():b.dataset.q==='new'?autoSentences($('aiIn').value):autoPlan());
+$('aiGo').onclick=askRealAI;
+$('aiReset').onclick=()=>{aiHistory=[];$('aiIn').value='';$('aiOut').textContent='Жаңа әңгіме басталды. Сұрағыңызды жазыңыз.';$('aiSt').textContent='Gemini AI · жаңа әңгіме';};
+$('aiIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('aiGo').click();}});
+$('aiSt').textContent='AI көмекші v3 · Gemini · еркін сұрақтар';
+$('aiOut').textContent='Сәлем! Мен «Бағдар» AI көмекшісімін. Кез келген тақырыпта сұрақ жазыңыз. Бірінші сұрақта аккаунтқа кіру қажет болуы мүмкін.';
+$('bAI').onclick=()=>{if(!C||C.done)return;const k=C.t.k;const hints={pick:'Сөйлемдегі зат пен оның орнын білдіретін сөзге назар аударыңыз. Суреттерді салыстырыңыз.',listen:'Сөйлемді қайта тыңдап, алдымен затты, содан кейін оның орнын ойлаңыз.',place:'Алдымен затты табыңыз. Нұсқаудағы бағытты ойлап, тиісті орынды таңдаңыз.',place2:'Екі әрекетті бөліп орындаңыз: бірінші нұсқауды аяқтап, екіншісіне көшіңіз.',yesno:'Сөйлемдегі заттардың өзара орналасуын суретпен салыстырыңыз.',gap:'Суреттегі заттардың орналасуына қарап, бағытты білдіретін сөзді таңдаңыз.',build:'Алдымен затты атаңыз. Содан кейін тірек зат пен орналасуын білдіретін сөзді қосыңыз.',choice:'Кім немесе не туралы сұралғанын анықтаңыз. Салыстыру сөзін мұқият оқыңыз.',order:'Әр салыстыруды жеке қарастырып, содан кейін үшеуін реттеңіз.',room:'Алдымен сұрақтағы тірек затты табыңыз, кейін қажетті бағытты қараңыз.'};C.ai=true;$('plAI').hidden=false;$('plAI').textContent=hints[k]||'Сұрақты асықпай қайта оқыңыз, негізгі сөздерді ажыратыңыз және жауаптарды салыстырыңыз.';};
+
+
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
